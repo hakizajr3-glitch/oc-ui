@@ -399,7 +399,7 @@ export default function SettingsPage() {
                       flexShrink: 0,
                     }}
                   >
-                    {settings.portalEmoji ?? '\ud83e\udd9e'}
+                    {settings.portalEmoji ?? '\ud83e\udd16'}
                   </div>
                 )}
 
@@ -407,7 +407,7 @@ export default function SettingsPage() {
                 <input
                   type="text"
                   className="apple-input"
-                  placeholder={'\ud83e\udd9e'}
+                  placeholder={'\ud83e\udd16'}
                   value={emojiValue}
                   onChange={(e) => setEmojiValue(e.target.value)}
                   onBlur={() => setPortalEmoji(emojiValue || null)}
