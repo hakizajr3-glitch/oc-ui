@@ -1,7 +1,7 @@
 /**
  * Extract a JSON value from CLI output that may contain non-JSON preamble.
  *
- * Some OpenClaw versions print validation warnings or debug log lines
+ * Some OpenCode versions print validation warnings or debug log lines
  * (e.g. "[plugins] [debug] ...") to stdout before the JSON payload.
  * This function finds the actual JSON structure by trying each `[` or `{`
  * position until one parses successfully.

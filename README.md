@@ -1,24 +1,24 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/JohnRiceML/clawport-ui/main/clawport-logo.png" alt="ClawPort" width="160" />
+<img src="https://raw.githubusercontent.com/JohnRiceML/oc-ui/main/oc-logo.png" alt="Openode Agent" width="160" />
 
-# ClawPort
+# Openode Agent
 
 **A visual command centre for your AI agent team.**
 
-[![npm version](https://img.shields.io/npm/v/clawport-ui.svg)](https://www.npmjs.com/package/clawport-ui)
-[![license](https://img.shields.io/npm/l/clawport-ui.svg)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/oc-ui.svg)](https://www.npmjs.com/package/oc-ui)
+[![license](https://img.shields.io/npm/l/oc-ui.svg)](LICENSE)
 [![tests](https://img.shields.io/badge/tests-781%20passed-brightgreen)](#testing)
 
-[Website](https://clawport.dev) | [Setup Guide](SETUP.md) | [API Docs](docs/API.md) | [npm](https://www.npmjs.com/package/clawport-ui)
+[Website](https://opencode.dev) | [Setup Guide](SETUP.md) | [API Docs](docs/API.md) | [npm](https://www.npmjs.com/package/oc-ui)
 
 </div>
 
 ---
 
-ClawPort is an open-source dashboard for managing, monitoring, and talking directly to your [OpenClaw](https://openclaw.ai) AI agents. It connects to your local OpenClaw gateway and gives you an org chart, direct agent chat with vision and voice, a kanban board, cron monitoring, cost tracking, an activity console with live log streaming, and a memory browser -- all in one place.
+Openode Agent is an open-source dashboard for managing, monitoring, and talking directly to your [OpenCode](https://opencode.ai) AI agents. It connects to your local OpenCode gateway and gives you an org chart, direct agent chat with vision and voice, a kanban board, cron monitoring, cost tracking, an activity console with live log streaming, and a memory browser -- all in one place.
 
-No separate AI API keys needed. Everything routes through your OpenClaw gateway.
+No separate AI API keys needed. Everything routes through your OpenCode gateway.
 
 <img src="docs/screenshots/org-map.png" alt="Org Map" width="100%" />
 
@@ -42,43 +42,43 @@ No separate AI API keys needed. Everything routes through your OpenClaw gateway.
 
 ## Quick Start
 
-### 1. Install OpenClaw
+### 1. Install OpenCode
 
-ClawPort requires a running [OpenClaw](https://openclaw.ai) instance. If you don't have one yet:
+Openode Agent requires a running [OpenCode](https://opencode.ai) instance. If you don't have one yet:
 
 ```bash
-# Install OpenClaw
-curl -fsSL https://openclaw.ai/install.sh | bash
+# Install OpenCode
+curl -fsSL https://opencode.ai/install.sh | bash
 
 # Run the onboarding wizard (sets up workspace, gateway, and daemon)
-openclaw onboard --install-daemon
+opencode onboard --install-daemon
 ```
 
 After onboarding, verify the gateway is running:
 
 ```bash
-openclaw gateway status
+opencode gateway status
 ```
 
-You should see your gateway URL (default `localhost:18789`) and auth token. If you use a custom port, `clawport setup` will detect it automatically. See the [OpenClaw docs](https://docs.openclaw.ai/getting-started) for more detail.
+You should see your gateway URL (default `localhost:18789`) and auth token. If you use a custom port, `opencode setup` will detect it automatically. See the [OpenCode docs](https://docs.opencode.ai/getting-started) for more detail.
 
-### 2. Install ClawPort
+### 2. Install Openode Agent
 
-> **Note:** The npm package is `clawport-ui`. The CLI command is `clawport`.
-> Do not install the unrelated `clawport` package.
+> **Note:** The npm package is `oc-ui`. The CLI command is `opencode`.
+> Do not install the unrelated `opencode` package.
 
 ```bash
-npm install -g clawport-ui
+npm install -g oc-ui
 ```
 
 ### 3. Connect and Launch
 
 ```bash
-# Auto-detect your OpenClaw config and write .env.local
-clawport setup
+# Auto-detect your OpenCode config and write .env.local
+opencode setup
 
 # Start the dashboard
-clawport dev
+opencode dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000). The onboarding wizard walks you through naming your portal, picking a theme, and setting up your operator identity.
@@ -87,8 +87,8 @@ Open [http://localhost:3000](http://localhost:3000). The onboarding wizard walks
 <summary><strong>Install from source instead</strong></summary>
 
 ```bash
-git clone https://github.com/JohnRiceML/clawport-ui.git
-cd clawport-ui
+git clone https://github.com/JohnRiceML/oc-ui.git
+cd oc-ui
 npm install
 npm run setup
 npm run dev
@@ -109,25 +109,25 @@ npm run dev
 - **Memory Browser** -- Read team memory, long-term memory, and daily logs. Markdown rendering, JSON syntax highlighting, search, and download. Guide tab with categorized best practices.
 - **Agent Detail** -- Full profile per agent: SOUL.md viewer, tools, hierarchy, crons, voice ID, and direct chat link.
 - **Five Themes** -- Dark, Glass, Color, Light, and System. All CSS custom properties -- switch instantly.
-- **Auto-Discovery** -- Automatically finds agents from your OpenClaw workspace. No config file needed.
+- **Auto-Discovery** -- Automatically finds agents from your OpenCode workspace. No config file needed.
 
 ---
 
 ## How It Works
 
-ClawPort reads your OpenClaw workspace to discover agents, then connects to the gateway for all AI operations:
+Openode Agent reads your OpenCode workspace to discover agents, then connects to the gateway for all AI operations:
 
 ```
-Browser  -->  ClawPort (Next.js)  -->  OpenClaw Gateway (localhost:18789 default)  -->  Claude
+Browser  -->  Openode Agent (Next.js)  -->  OpenCode Gateway (localhost:18789 default)  -->  Claude
                   |                          |
                   |                     Text: /v1/chat/completions (streaming SSE)
-                  |                     Vision: openclaw gateway call chat.send (CLI)
+                  |                     Vision: opencode gateway call chat.send (CLI)
                   |                     Audio: /v1/audio/transcriptions (Whisper)
                   |
              Reads from:
                $WORKSPACE_PATH/agents/    (agent SOUL.md files)
                $WORKSPACE_PATH/memory/    (team memory)
-               openclaw cron list         (scheduled jobs)
+               opencode cron list         (scheduled jobs)
 ```
 
 All AI calls -- chat, vision, TTS, transcription -- route through the gateway. One token, no separate API keys.
@@ -140,9 +140,9 @@ All AI calls -- chat, vision, TTS, transcription -- route through the gateway. O
 
 | Variable | Description | How to find it |
 |----------|-------------|----------------|
-| `WORKSPACE_PATH` | Path to your OpenClaw workspace | Default: `~/.openclaw/agents/main/workspace` (or legacy `~/.openclaw/workspace`) |
-| `OPENCLAW_BIN` | Path to the `openclaw` binary | Run `which openclaw` |
-| `OPENCLAW_GATEWAY_TOKEN` | Gateway auth token | Run `openclaw gateway status` |
+| `WORKSPACE_PATH` | Path to your OpenCode workspace | Default: `~/.opencode/agents/main/workspace` (or legacy `~/.opencode/workspace`) |
+| `OPENCODE_BIN` | Path to the `opencode` binary | Run `which opencode` |
+| `OPENCODE_GATEWAY_TOKEN` | Gateway auth token | Run `opencode gateway status` |
 
 ### Optional
 
@@ -150,13 +150,13 @@ All AI calls -- chat, vision, TTS, transcription -- route through the gateway. O
 |----------|-------------|
 | `ELEVENLABS_API_KEY` | ElevenLabs API key for voice indicators on agent profiles |
 
-Running `clawport setup` auto-detects all required values and writes `.env.local`. When installed globally, if the package directory isn't writable, setup writes to `~/.config/clawport-ui/.env.local` instead. See [SETUP.md](SETUP.md) for manual configuration, agent customization, and troubleshooting.
+Running `opencode setup` auto-detects all required values and writes `.env.local`. When installed globally, if the package directory isn't writable, setup writes to `~/.config/oc-ui/.env.local` instead. See [SETUP.md](SETUP.md) for manual configuration, agent customization, and troubleshooting.
 
 ---
 
 ## Agent Discovery
 
-ClawPort automatically discovers agents from your OpenClaw workspace. No configuration file needed.
+Openode Agent automatically discovers agents from your OpenCode workspace. No configuration file needed.
 
 **What it scans:**
 - `$WORKSPACE_PATH/SOUL.md` -- root orchestrator
@@ -170,18 +170,18 @@ ClawPort automatically discovers agents from your OpenClaw workspace. No configu
 - Directories without `SOUL.md` (e.g., `briefs/`, data files)
 - Non-`.md` files in `sub-agents/` and `members/`
 
-For full control over names, colors, hierarchy, and tools, create `$WORKSPACE_PATH/clawport/agents.json`. See [SETUP.md](SETUP.md) for the schema and examples.
+For full control over names, colors, hierarchy, and tools, create `$WORKSPACE_PATH/opencode/agents.json`. See [SETUP.md](SETUP.md) for the schema and examples.
 
 ---
 
 ## CLI
 
 ```bash
-clawport dev      # Start the development server
-clawport start    # Build and start production server
-clawport setup    # Auto-detect OpenClaw config, write .env.local
-clawport status   # Check gateway reachability and config
-clawport help     # Show usage
+opencode dev      # Start the development server
+opencode start    # Build and start production server
+opencode setup    # Auto-detect OpenCode config, write .env.local
+opencode status   # Check gateway reachability and config
+opencode help     # Show usage
 ```
 
 ---
@@ -203,7 +203,7 @@ npx next build       # Production build
 - [Tailwind CSS 4](https://tailwindcss.com)
 - [React Flow](https://reactflow.dev) -- org chart
 - [Vitest 4](https://vitest.dev) -- testing
-- [OpenClaw](https://openclaw.ai) -- AI gateway and agent runtime
+- [OpenCode](https://opencode.ai) -- AI gateway and agent runtime
 
 ---
 
@@ -217,7 +217,7 @@ npx next build       # Production build
 | [docs/THEMING.md](docs/THEMING.md) | Theme system, CSS tokens, settings API |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
-| [docs/OPENCLAW.md](docs/OPENCLAW.md) | OpenClaw integration reference |
+| [docs/OPENCODE.md](docs/OPENCODE.md) | OpenCode integration reference |
 | [CLAUDE.md](CLAUDE.md) | Developer architecture guide |
 
 ---
@@ -234,4 +234,4 @@ Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for developmen
 
 ---
 
-Built by [John Rice](https://github.com/JohnRiceML) with [Jarvis](https://openclaw.ai) (OpenClaw AI).
+Built by [John Rice](https://github.com/JohnRiceML) with [Jarvis](https://opencode.ai) (OpenCode AI).

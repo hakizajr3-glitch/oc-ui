@@ -9,7 +9,7 @@ import { OnboardingWizard } from '@/components/OnboardingWizard';
 import { LiveStreamWidget } from '@/components/LiveStreamWidget';
 
 export const metadata: Metadata = {
-  title: 'ClawPort -- Command Centre',
+  title: 'Openode Agent -- Command Centre',
   description: 'AI Agent Management Dashboard',
 };
 

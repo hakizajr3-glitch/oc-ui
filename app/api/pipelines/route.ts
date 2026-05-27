@@ -40,8 +40,8 @@ export async function POST(req: Request) {
     }
   }
 
-  // Ensure clawport/ dir exists
-  const dir = join(workspacePath, "clawport")
+  // Ensure opencode/ dir exists
+  const dir = join(workspacePath, "opencode")
   if (!existsSync(dir)) {
     mkdirSync(dir, { recursive: true })
   }

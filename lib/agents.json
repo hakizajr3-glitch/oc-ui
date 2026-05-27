@@ -282,7 +282,7 @@
     "tools": ["web_fetch", "web_search", "message"],
     "model": null,
     "memoryPath": null,
-    "description": "Finds cool OpenClaw builds. Reports every other day."
+    "description": "Finds cool OpenCode builds. Reports every other day."
   },
   {
     "id": "scribe",

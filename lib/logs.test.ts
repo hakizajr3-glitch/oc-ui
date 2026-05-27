@@ -109,7 +109,7 @@ describe('parseConfigAuditLine', () => {
       source: 'config-io',
       event: 'config.write',
       result: 'rename',
-      argv: ['node', 'openclaw', 'onboard'],
+      argv: ['node', 'opencode', 'onboard'],
       suspicious: [],
     })
     const entry = parseConfigAuditLine(line)

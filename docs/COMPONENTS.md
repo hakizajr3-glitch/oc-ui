@@ -1,4 +1,4 @@
-# ClawPort -- Component Reference
+# Openode Agent -- Component Reference
 
 Every React component in the codebase, grouped by area. For each component: purpose, props, key state, parent usage, and implementation notes.
 
@@ -80,10 +80,10 @@ RootLayout (app/layout.tsx)
 ```
 
 **Key state:**
-- `theme` (useState) -- persisted to `localStorage('clawport-theme')`, defaults to `'dark'`
+- `theme` (useState) -- persisted to `localStorage('oc-theme')`, defaults to `'dark'`
 
 **Implementation:**
-- On mount, reads `localStorage('clawport-theme')` and sets `data-theme` attribute on `<html>`
+- On mount, reads `localStorage('oc-theme')` and sets `data-theme` attribute on `<html>`
 - `setTheme` updates state, localStorage, and the DOM attribute in one call
 - Exports `useTheme()` hook for consumers
 
@@ -104,7 +104,7 @@ RootLayout (app/layout.tsx)
 
 ```ts
 interface SettingsContextValue {
-  settings: ClawPortSettings
+  settings: OpenodeAgentSettings
   setAccentColor: (color: string | null) => void
   setPortalName: (name: string | null) => void
   setPortalSubtitle: (subtitle: string | null) => void
@@ -120,7 +120,7 @@ interface SettingsContextValue {
 ```
 
 **Key state:**
-- `settings` (useState) -- full `ClawPortSettings` object, persisted to localStorage via `saveSettings()`
+- `settings` (useState) -- full `OpenodeAgentSettings` object, persisted to localStorage via `saveSettings()`
 
 **Implementation:**
 - Applies CSS custom properties (`--accent`, `--accent-hover`, `--accent-glow`) directly to `document.documentElement.style` when accent color changes
@@ -148,7 +148,7 @@ interface SettingsContextValue {
 - Renders `NavLinks` and `ThemeToggle` inside a fixed-width desktop sidebar (`w-[220px]`, hidden on mobile)
 - Renders `MobileSidebar` for mobile viewports
 - Renders `GlobalSearch` (always mounted, visibility controlled by `searchOpen`)
-- Listens for custom event `clawport:open-search` to toggle search open
+- Listens for custom event `oc:open-search` to toggle search open
 - Dispatches search-open from MobileSidebar's search trigger
 
 **Used by:** `app/layout.tsx`
@@ -211,7 +211,7 @@ interface SettingsContextValue {
 | open | `boolean` | Yes | Whether the search modal is visible |
 | onClose | `() => void` | Yes | Callback to close the modal |
 
-**Exports:** `GlobalSearch` (main modal) and `SearchTrigger` (button that dispatches `clawport:open-search`)
+**Exports:** `GlobalSearch` (main modal) and `SearchTrigger` (button that dispatches `oc:open-search`)
 
 **Key state:**
 - `query` (useState) -- search input text
@@ -371,9 +371,9 @@ interface BreadcrumbItem {
 5. **Overview** (step 4) -- Feature summary cards (Agent Map, Chat, Kanban, Crons, Memory).
 
 **Implementation:**
-- First-run detection: checks `localStorage('clawport-onboarded')`
-- When `forceOpen` is true: pre-populates all fields from current settings, does NOT set `clawport-onboarded` on completion
-- Normal completion: sets `clawport-onboarded` in localStorage and saves all settings
+- First-run detection: checks `localStorage('oc-onboarded')`
+- When `forceOpen` is true: pre-populates all fields from current settings, does NOT set `oc-onboarded` on completion
+- Normal completion: sets `oc-onboarded` in localStorage and saves all settings
 - Modal overlay with backdrop blur, step indicator dots, back/next/finish navigation
 - Mic test cleans up audio stream and context on unmount or step change
 
@@ -879,7 +879,7 @@ interface AgentNodeData {
 ### ActivityPage
 
 **File:** `app/activity/page.tsx`
-**Purpose:** Activity Console with summary cards (total events, errors, sources) and log browser. Header includes an "Open Live Stream" button that dispatches `clawport:open-stream-widget` to open the global floating widget.
+**Purpose:** Activity Console with summary cards (total events, errors, sources) and log browser. Header includes an "Open Live Stream" button that dispatches `oc:open-stream-widget` to open the global floating widget.
 
 **Key state:**
 - `entries` (useState) -- log entries fetched from `/api/logs`
@@ -889,7 +889,7 @@ interface AgentNodeData {
 **Implementation:**
 - Fetches historical logs from `/api/logs` on mount, polls every 60 seconds
 - Summary cards show total events, error count (with pulse animation), and source breakdown
-- "Open Live Stream" button dispatches `CustomEvent('clawport:open-stream-widget')`
+- "Open Live Stream" button dispatches `CustomEvent('oc:open-stream-widget')`
 
 **Used by:** Route `/activity`
 
@@ -905,7 +905,7 @@ interface AgentNodeData {
 **File:** `components/LiveStreamWidget.tsx`
 **Purpose:** Global floating widget for live log streaming via SSE. Mounted in root layout, persists across navigation.
 
-**Props:** None (self-contained, listens for `clawport:open-stream-widget` DOM event)
+**Props:** None (self-contained, listens for `oc:open-stream-widget` DOM event)
 
 **Key state:**
 - `state` (useState) -- `'hidden'` | `'collapsed'` | `'expanded'`

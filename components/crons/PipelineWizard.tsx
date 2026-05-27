@@ -743,7 +743,7 @@ export function PipelineWizard({ open, onOpenChange, agents, crons, onSaved }: P
                     marginTop: "var(--space-2)",
                   }}
                 >
-                  $WORKSPACE_PATH/clawport/pipelines.json
+                  $WORKSPACE_PATH/opencode/pipelines.json
                 </div>
               </div>
               <button

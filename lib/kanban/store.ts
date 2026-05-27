@@ -5,7 +5,7 @@ import { generateId } from '../id'
 
 export type KanbanStore = Record<string, KanbanTicket>
 
-const STORAGE_KEY = 'clawport-kanban'
+const STORAGE_KEY = 'oc-kanban'
 
 const VALID_STATUSES = new Set<TicketStatus>(['backlog', 'todo', 'in-progress', 'review', 'done'])
 const VALID_PRIORITIES = new Set<TicketPriority>(['low', 'medium', 'high'])

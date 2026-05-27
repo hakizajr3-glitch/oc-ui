@@ -111,11 +111,11 @@ export function MobileSidebar({
             />
           ) : (
             <img
-              src="/clawport-logo.png"
+              src="/oc-logo.svg"
               alt=""
               style={{
-                width: '48px',
-                height: '48px',
+                width: '96px',
+                height: '24px',
                 objectFit: 'contain',
                 flexShrink: 0,
               }}
@@ -129,9 +129,7 @@ export function MobileSidebar({
               letterSpacing: '-0.2px',
             }}
           >
-            {(!settings.portalName || settings.portalName === 'ClawPort')
-              ? <>Claw<span style={{ color: 'var(--accent)' }}>Port</span></>
-              : settings.portalName}
+            {settings.portalName || 'Openode Agent'}
             {' '}{settings.portalSubtitle ?? 'Command Centre'}
           </span>
         </div>
@@ -193,11 +191,11 @@ export function MobileSidebar({
               />
             ) : (
               <img
-                src="/clawport-logo.png"
+                src="/oc-logo.svg"
                 alt=""
                 style={{
-                  width: '72px',
-                  height: '72px',
+                  width: '144px',
+                  height: '36px',
                   objectFit: 'contain',
                   flexShrink: 0,
                 }}
@@ -212,7 +210,7 @@ export function MobileSidebar({
                   color: 'var(--text-primary)',
                 }}
               >
-                {(!settings.portalName || settings.portalName === 'ClawPort')
+                {(!settings.portalName || settings.portalName === 'Openode Agent')
                   ? <>Claw<span style={{ color: 'var(--accent)' }}>Port</span></>
                   : settings.portalName}
               </div>

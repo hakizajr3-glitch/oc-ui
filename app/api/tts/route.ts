@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error('TTS API error:', err)
     return new Response(
-      JSON.stringify({ error: 'TTS failed. Make sure OpenClaw gateway is running.' }),
+      JSON.stringify({ error: 'TTS failed. Make sure OpenCode gateway is running.' }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     )
   }

@@ -27,7 +27,7 @@ if (major < 22) {
 const __filename = fileURLToPath(import.meta.url)
 const PKG_ROOT = resolve(dirname(__filename), '..')
 
-const USER_CONFIG_DIR = join(homedir(), '.config', 'clawport-ui')
+const USER_CONFIG_DIR = join(homedir(), '.config', 'oc-ui')
 const ENV_LOCAL_FILENAME = '.env.local'
 
 /** Path to .env.local: package root (preferred) or user config dir (for global installs). */
@@ -85,7 +85,7 @@ function run(cmd, args = []) {
 }
 
 function getGatewayPort() {
-  return parseInt(process.env.OPENCLAW_GATEWAY_PORT || '18789', 10)
+  return parseInt(process.env.OPENCODE_GATEWAY_PORT || '18789', 10)
 }
 
 async function checkGateway() {
@@ -128,14 +128,14 @@ function checkPort(port) {
 
 function showHelp() {
   console.log(`
-${bold('ClawPort')} -- AI Agent Dashboard
+${bold('Openode Agent')} -- AI Agent Dashboard
 
-${bold('Usage:')} clawport <command> [options]
+${bold('Usage:')} opencode <command> [options]
 
 ${bold('Commands:')}
   ${green('dev')}      Start the development server (next dev)
   ${green('start')}    Build and start the production server
-  ${green('setup')}    Run the setup wizard (auto-detect OpenClaw config)
+  ${green('setup')}    Run the setup wizard (auto-detect OpenCode config)
   ${green('status')}   Check gateway reachability and current config
   ${green('doctor')}   Run full environment health check
   ${green('help')}     Show this help message
@@ -144,11 +144,11 @@ ${bold('Options:')}
   ${dim('--port <n>')}  Port for dev/start (passed through to Next.js)
 
 ${bold('Examples:')}
-  ${dim('$ clawport setup          # Configure your OpenClaw connection')}
-  ${dim('$ clawport dev            # Start dev server on localhost:3000')}
-  ${dim('$ clawport dev --port 3005  # Start dev server on port 3005')}
-  ${dim('$ clawport status         # Check if gateway is reachable')}
-  ${dim('$ clawport doctor         # Diagnose environment issues')}
+  ${dim('$ opencode setup          # Configure your OpenCode connection')}
+  ${dim('$ opencode dev            # Start dev server on localhost:3000')}
+  ${dim('$ opencode dev --port 3005  # Start dev server on port 3005')}
+  ${dim('$ opencode status         # Check if gateway is reachable')}
+  ${dim('$ opencode doctor         # Diagnose environment issues')}
 
 ${dim(`Package root: ${PKG_ROOT}`)}
 `)
@@ -161,12 +161,12 @@ function portArgs() {
 }
 
 function cmdDev() {
-  console.log(`\n  ${bold('Starting ClawPort dev server...')}\n`)
+  console.log(`\n  ${bold('Starting Openode Agent dev server...')}\n`)
   run(NEXT_BIN, ['dev', ...portArgs(), ...extraArgs])
 }
 
 function cmdStart() {
-  console.log(`\n  ${bold('Building and starting ClawPort...')}\n`)
+  console.log(`\n  ${bold('Building and starting Openode Agent...')}\n`)
   const build = spawn(NEXT_BIN, ['build'], {
     cwd: PKG_ROOT,
     stdio: 'inherit',
@@ -185,7 +185,7 @@ function cmdSetup() {
 
 async function cmdStatus() {
   console.log()
-  console.log(bold('  ClawPort Status'))
+  console.log(bold('  Openode Agent Status'))
   console.log()
 
   // Check gateway
@@ -196,10 +196,10 @@ async function cmdStatus() {
     console.log(`  ${green('+')} Gateway reachable at ${dim(`localhost:${gwPort}`)}`)
   } else {
     console.log(`  ${red('x')} Gateway not responding at ${dim(`localhost:${gwPort}`)}`)
-    console.log(`    ${dim('Start it with: openclaw gateway run')}`)
+    console.log(`    ${dim('Start it with: opencode gateway run')}`)
   }
 
-  // Check .env.local (package root or ~/.config/clawport-ui)
+  // Check .env.local (package root or ~/.config/oc-ui)
   const envPath = getEnvLocalPath()
   console.log()
   if (envPath && existsSync(envPath)) {
@@ -209,7 +209,7 @@ async function cmdStatus() {
     for (const line of lines) {
       const [key, ...rest] = line.split('=')
       const value = rest.join('=')
-      if (key === 'OPENCLAW_GATEWAY_TOKEN' && value) {
+      if (key === 'OPENCODE_GATEWAY_TOKEN' && value) {
         console.log(`    ${dim(key)}=${dim(value.slice(0, 8) + '...' + value.slice(-4))}`)
       } else if (key && value) {
         console.log(`    ${dim(key)}=${dim(value)}`)
@@ -217,7 +217,7 @@ async function cmdStatus() {
     }
   } else {
     console.log(`  ${yellow('!')} No .env.local found`)
-    console.log(`    ${dim('Run: clawport setup')}`)
+    console.log(`    ${dim('Run: opencode setup')}`)
   }
 
   console.log()
@@ -230,7 +230,7 @@ async function cmdStatus() {
 
 async function cmdDoctor() {
   console.log()
-  console.log(bold('  ClawPort Doctor'))
+  console.log(bold('  Openode Agent Doctor'))
   console.log()
 
   let passed = 0
@@ -253,19 +253,19 @@ async function cmdDoctor() {
   // 2. Package integrity -- next binary exists
   check(existsSync(NEXT_BIN), 'Package integrity (node_modules/.bin/next)', 'Run: npm install')
 
-  // 3. OpenClaw binary
-  const openclawPath = findBinary('openclaw')
-  check(!!openclawPath, openclawPath ? `OpenClaw binary (${openclawPath})` : 'OpenClaw binary', 'Install OpenClaw: https://docs.openclaw.dev/install')
+  // 3. OpenCode binary
+  const opencodePath = findBinary('opencode')
+  check(!!opencodePath, opencodePath ? `OpenCode binary (${opencodePath})` : 'OpenCode binary', 'Install OpenCode: https://docs.opencode.dev/install')
 
   // 4. Gateway reachable
   const gatewayUp = await checkGateway()
-  check(gatewayUp, `Gateway reachable at localhost:${getGatewayPort()}`, 'Start it with: openclaw gateway run')
+  check(gatewayUp, `Gateway reachable at localhost:${getGatewayPort()}`, 'Start it with: opencode gateway run')
 
-  // 5. Configuration -- .env.local with required vars (package root or ~/.config/clawport-ui)
+  // 5. Configuration -- .env.local with required vars (package root or ~/.config/oc-ui)
   const envPath = getEnvLocalPath()
-  const requiredVars = ['WORKSPACE_PATH', 'OPENCLAW_BIN', 'OPENCLAW_GATEWAY_TOKEN']
+  const requiredVars = ['WORKSPACE_PATH', 'OPENCODE_BIN', 'OPENCODE_GATEWAY_TOKEN']
   let envOk = false
-  let envFix = 'Run: clawport setup'
+  let envFix = 'Run: opencode setup'
   if (envPath && existsSync(envPath)) {
     const content = readFileSync(envPath, 'utf-8')
     const missing = requiredVars.filter((v) => !content.includes(`${v}=`))
@@ -279,7 +279,7 @@ async function cmdDoctor() {
 
   // 6. Workspace structure
   let workspaceOk = false
-  let workspaceFix = 'Set WORKSPACE_PATH in .env.local via: clawport setup'
+  let workspaceFix = 'Set WORKSPACE_PATH in .env.local via: opencode setup'
   if (envOk) {
     const content = readFileSync(envPath, 'utf-8')
     const match = content.match(/^WORKSPACE_PATH=(.+)$/m)
@@ -300,7 +300,7 @@ async function cmdDoctor() {
   // 7. Port available
   const port = Number(process.env.PORT) || 3000
   const portFree = await checkPort(port)
-  check(portFree, `Port ${port} available`, `Port ${port} is in use. Use: clawport dev --port ${port + 1}`)
+  check(portFree, `Port ${port} available`, `Port ${port} is in use. Use: opencode dev --port ${port + 1}`)
 
   // Summary
   console.log()

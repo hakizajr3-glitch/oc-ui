@@ -12,14 +12,14 @@ export async function GET(request: Request) {
 
   const stream = new ReadableStream({
     start(controller) {
-      const openclawBin = requireEnv('OPENCLAW_BIN')
+      const opencodeBin = requireEnv('OPENCODE_BIN')
 
       try {
-        child = spawn(openclawBin, ['logs', '--follow', '--json'], {
+        child = spawn(opencodeBin, ['logs', '--follow', '--json'], {
           stdio: ['ignore', 'pipe', 'pipe'],
         })
       } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Failed to spawn openclaw'
+        const msg = err instanceof Error ? err.message : 'Failed to spawn opencode'
         controller.enqueue(encoder.encode(`event: error\ndata: ${JSON.stringify({ error: msg })}\n\n`))
         controller.close()
         return

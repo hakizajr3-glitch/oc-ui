@@ -1,6 +1,6 @@
 // @vitest-environment node
 /**
- * Setup Scenarios — Tests how ClawPort behaves for fresh users vs existing users.
+ * Setup Scenarios — Tests how Openode Agent behaves for fresh users vs existing users.
  *
  * These tests simulate the full resolution chain for each subsystem:
  *   - Agent registry (bundled fallback → auto-discovery → user override)
@@ -76,7 +76,7 @@ import { loadPipelines } from './cron-pipelines.server'
 
 // ── Helpers ───────────────────────────────────────────────────────
 
-const WS = '/home/user/.openclaw/workspace'
+const WS = '/home/user/.opencode/workspace'
 
 function fakeStat(size: number, mtime?: Date) {
   return {
@@ -87,10 +87,10 @@ function fakeStat(size: number, mtime?: Date) {
 }
 
 // ═══════════════════════════════════════════════════════════════════
-// SCENARIO 1: FRESH USER — No OpenClaw installation at all
+// SCENARIO 1: FRESH USER — No OpenCode installation at all
 // ═══════════════════════════════════════════════════════════════════
 
-describe('Fresh user (no OpenClaw installed)', () => {
+describe('Fresh user (no OpenCode installed)', () => {
   beforeEach(() => {
     clearRegistryCache()
     vi.clearAllMocks()
@@ -105,12 +105,12 @@ describe('Fresh user (no OpenClaw installed)', () => {
       expect(() => requireEnv('WORKSPACE_PATH')).toThrow('Missing required environment variable')
     })
 
-    it('requireEnv throws for OPENCLAW_BIN', () => {
-      expect(() => requireEnv('OPENCLAW_BIN')).toThrow('Missing required environment variable')
+    it('requireEnv throws for OPENCODE_BIN', () => {
+      expect(() => requireEnv('OPENCODE_BIN')).toThrow('Missing required environment variable')
     })
 
-    it('requireEnv throws for OPENCLAW_GATEWAY_TOKEN', () => {
-      expect(() => requireEnv('OPENCLAW_GATEWAY_TOKEN')).toThrow('Missing required environment variable')
+    it('requireEnv throws for OPENCODE_GATEWAY_TOKEN', () => {
+      expect(() => requireEnv('OPENCODE_GATEWAY_TOKEN')).toThrow('Missing required environment variable')
     })
   })
 
@@ -151,8 +151,8 @@ describe('Fresh user (no OpenClaw installed)', () => {
       expect(() => getMemoryConfig()).toThrow('Missing required environment variable')
     })
 
-    it('getMemoryStatus returns defaults without OPENCLAW_BIN', () => {
-      vi.stubEnv('OPENCLAW_BIN', '')
+    it('getMemoryStatus returns defaults without OPENCODE_BIN', () => {
+      vi.stubEnv('OPENCODE_BIN', '')
       const status = getMemoryStatus()
       expect(status.indexed).toBe(false)
       expect(status.raw).toBe('Memory status unavailable')
@@ -169,17 +169,17 @@ describe('Fresh user (no OpenClaw installed)', () => {
 })
 
 // ═══════════════════════════════════════════════════════════════════
-// SCENARIO 2: PARTIAL USER — OpenClaw installed, setup not run yet
+// SCENARIO 2: PARTIAL USER — OpenCode installed, setup not run yet
 // ═══════════════════════════════════════════════════════════════════
 
-describe('Partial user (OpenClaw installed, no ClawPort config)', () => {
+describe('Partial user (OpenCode installed, no Openode Agent config)', () => {
   beforeEach(() => {
     clearRegistryCache()
     vi.clearAllMocks()
     vi.unstubAllEnvs()
     vi.stubEnv('WORKSPACE_PATH', WS)
-    vi.stubEnv('OPENCLAW_BIN', '/usr/local/bin/openclaw')
-    vi.stubEnv('OPENCLAW_GATEWAY_TOKEN', 'tok_test_12345')
+    vi.stubEnv('OPENCODE_BIN', '/usr/local/bin/opencode')
+    vi.stubEnv('OPENCODE_GATEWAY_TOKEN', 'tok_test_12345')
     mockExistsSync.mockReturnValue(false)
     mockReaddirSync.mockReturnValue([])
   })
@@ -206,7 +206,7 @@ describe('Partial user (OpenClaw installed, no ClawPort config)', () => {
   describe('agent registry — workspace with only root SOUL.md', () => {
     it('root SOUL.md only → discovers single root orchestrator', async () => {
       mockExistsSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/agents.json`) return false
+        if (p === `${WS}/opencode/agents.json`) return false
         if (p === `${WS}/SOUL.md`) return true
         if (p === `${WS}/IDENTITY.md`) return false
         if (p === `${WS}/agents`) return true
@@ -241,7 +241,7 @@ describe('Partial user (OpenClaw installed, no ClawPort config)', () => {
     })
   })
 
-  describe('memory config — no openclaw.json', () => {
+  describe('memory config — no opencode.json', () => {
     it('returns defaults with configFound=false', () => {
       const config = getMemoryConfig()
       expect(config.configFound).toBe(false)
@@ -255,7 +255,7 @@ describe('Partial user (OpenClaw installed, no ClawPort config)', () => {
   describe('memory status — CLI not responding', () => {
     it('handles CLI command failure gracefully', () => {
       mockExecSync.mockImplementation(() => {
-        throw new Error('Command not found: openclaw')
+        throw new Error('Command not found: opencode')
       })
       const status = getMemoryStatus()
       expect(status.indexed).toBe(false)
@@ -276,20 +276,20 @@ describe('Partial user (OpenClaw installed, no ClawPort config)', () => {
 // ═══════════════════════════════════════════════════════════════════
 
 describe('Existing user (fully configured workspace)', () => {
-  const OPENCLAW_BIN = '/usr/local/bin/openclaw'
+  const OPENCODE_BIN = '/usr/local/bin/opencode'
 
   beforeEach(() => {
     clearRegistryCache()
     vi.clearAllMocks()
     vi.unstubAllEnvs()
     vi.stubEnv('WORKSPACE_PATH', WS)
-    vi.stubEnv('OPENCLAW_BIN', OPENCLAW_BIN)
-    vi.stubEnv('OPENCLAW_GATEWAY_TOKEN', 'oc_tok_abc123xyz')
+    vi.stubEnv('OPENCODE_BIN', OPENCODE_BIN)
+    vi.stubEnv('OPENCODE_GATEWAY_TOKEN', 'oc_tok_abc123xyz')
     mockExistsSync.mockReturnValue(false)
     mockReaddirSync.mockReturnValue([])
   })
 
-  describe('agent registry — user override (clawport/agents.json)', () => {
+  describe('agent registry — user override (opencode/agents.json)', () => {
     const customAgents = [
       {
         id: 'orchestrator',
@@ -337,12 +337,12 @@ describe('Existing user (fully configured workspace)', () => {
 
     it('loads custom agents from workspace override', async () => {
       mockExistsSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/agents.json`) return true
+        if (p === `${WS}/opencode/agents.json`) return true
         if (p.endsWith('SOUL.md')) return true
         return false
       })
       mockReadFileSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/agents.json`) return JSON.stringify(customAgents)
+        if (p === `${WS}/opencode/agents.json`) return JSON.stringify(customAgents)
         if (p.endsWith('SOUL.md')) return '# Agent SOUL content\nI do things.'
         throw new Error('ENOENT')
       })
@@ -354,12 +354,12 @@ describe('Existing user (fully configured workspace)', () => {
 
     it('reads SOUL.md content for each agent', async () => {
       mockExistsSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/agents.json`) return true
+        if (p === `${WS}/opencode/agents.json`) return true
         if (p.endsWith('SOUL.md')) return true
         return false
       })
       mockReadFileSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/agents.json`) return JSON.stringify(customAgents)
+        if (p === `${WS}/opencode/agents.json`) return JSON.stringify(customAgents)
         if (p === `${WS}/SOUL.md`) return '# Commander\nI orchestrate.'
         if (p === `${WS}/agents/alpha/SOUL.md`) return '# ALPHA\nI research.'
         if (p === `${WS}/agents/beta/SOUL.md`) return '# BETA\nI write.'
@@ -375,11 +375,11 @@ describe('Existing user (fully configured workspace)', () => {
 
     it('preserves hierarchy structure', async () => {
       mockExistsSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/agents.json`) return true
+        if (p === `${WS}/opencode/agents.json`) return true
         return false
       })
       mockReadFileSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/agents.json`) return JSON.stringify(customAgents)
+        if (p === `${WS}/opencode/agents.json`) return JSON.stringify(customAgents)
         throw new Error('ENOENT')
       })
 
@@ -396,7 +396,7 @@ describe('Existing user (fully configured workspace)', () => {
   describe('agent registry — auto-discovery (no agents.json, has agents/ dir)', () => {
     it('discovers full hierarchy with root + agents + sub-agents', async () => {
       mockExistsSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/agents.json`) return false
+        if (p === `${WS}/opencode/agents.json`) return false
         if (p === `${WS}/SOUL.md`) return true
         if (p === `${WS}/IDENTITY.md`) return true
         if (p === `${WS}/agents`) return true
@@ -534,9 +534,9 @@ describe('Existing user (fully configured workspace)', () => {
     })
   })
 
-  describe('memory config — openclaw.json with memory search enabled', () => {
+  describe('memory config — opencode.json with memory search enabled', () => {
     it('reads and merges memory search config', () => {
-      // openclaw.json is in the parent of the workspace dir
+      // opencode.json is in the parent of the workspace dir
       mockExistsSync.mockReturnValue(true)
       mockReadFileSync.mockReturnValue(JSON.stringify({
         agents: {
@@ -577,7 +577,7 @@ describe('Existing user (fully configured workspace)', () => {
 
   describe('memory status — CLI returns JSON', () => {
     it('parses full memory status from CLI', () => {
-      vi.stubEnv('OPENCLAW_BIN', OPENCLAW_BIN)
+      vi.stubEnv('OPENCODE_BIN', OPENCODE_BIN)
       mockExecSync.mockReturnValue(JSON.stringify({
         indexed: true,
         lastIndexed: '2026-03-04T08:00:00Z',
@@ -608,11 +608,11 @@ describe('Existing user (fully configured workspace)', () => {
       ]
 
       mockExistsSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/pipelines.json`) return true
+        if (p === `${WS}/opencode/pipelines.json`) return true
         return false
       })
       mockReadFileSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/pipelines.json`) return JSON.stringify(pipelineData)
+        if (p === `${WS}/opencode/pipelines.json`) return JSON.stringify(pipelineData)
         throw new Error('ENOENT')
       })
 
@@ -624,11 +624,11 @@ describe('Existing user (fully configured workspace)', () => {
 
     it('handles malformed pipelines.json gracefully', () => {
       mockExistsSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/pipelines.json`) return true
+        if (p === `${WS}/opencode/pipelines.json`) return true
         return false
       })
       mockReadFileSync.mockImplementation((p: string) => {
-        if (p === `${WS}/clawport/pipelines.json`) return '{ broken json'
+        if (p === `${WS}/opencode/pipelines.json`) return '{ broken json'
         throw new Error('ENOENT')
       })
 
@@ -661,7 +661,7 @@ describe('Transition scenarios', () => {
     clearRegistryCache()
     vi.stubEnv('WORKSPACE_PATH', WS)
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === `${WS}/clawport/agents.json`) return false
+      if (p === `${WS}/opencode/agents.json`) return false
       if (p === `${WS}/SOUL.md`) return true
       if (p === `${WS}/IDENTITY.md`) return false
       if (p === `${WS}/agents`) return true
@@ -690,7 +690,7 @@ describe('Transition scenarios', () => {
 
     // Phase 1: Auto-discovery
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === `${WS}/clawport/agents.json`) return false
+      if (p === `${WS}/opencode/agents.json`) return false
       if (p === `${WS}/SOUL.md`) return false
       if (p === `${WS}/agents`) return true
       if (p === `${WS}/agents/bot/SOUL.md`) return true
@@ -716,11 +716,11 @@ describe('Transition scenarios', () => {
       { id: 'custom-root', name: 'Root', title: 'Boss', reportsTo: null, directReports: [], soulPath: null, voiceId: null, color: '#ff0000', emoji: 'R', tools: ['exec'], memoryPath: null, description: 'Boss.' },
     ]
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === `${WS}/clawport/agents.json`) return true
+      if (p === `${WS}/opencode/agents.json`) return true
       return false
     })
     mockReadFileSync.mockImplementation((p: string) => {
-      if (p === `${WS}/clawport/agents.json`) return JSON.stringify(customAgents)
+      if (p === `${WS}/opencode/agents.json`) return JSON.stringify(customAgents)
       throw new Error('ENOENT')
     })
 

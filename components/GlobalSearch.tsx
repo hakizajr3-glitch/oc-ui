@@ -138,8 +138,8 @@ export function GlobalSearch() {
     function handleOpenSearch() {
       setOpen(true);
     }
-    window.addEventListener('clawport:open-search', handleOpenSearch);
-    return () => window.removeEventListener('clawport:open-search', handleOpenSearch);
+    window.addEventListener('oc:open-search', handleOpenSearch);
+    return () => window.removeEventListener('oc:open-search', handleOpenSearch);
   }, []);
 
   // -----------------------------------------------------------------------
@@ -337,7 +337,7 @@ export function GlobalSearch() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Search ClawPort"
+        aria-label="Search Openode Agent"
         className="animate-scale-in"
         onKeyDown={handleKeyDown}
         style={{
@@ -377,8 +377,8 @@ export function GlobalSearch() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search ClawPort..."
-            aria-label="Search ClawPort"
+            placeholder="Search Openode Agent..."
+            aria-label="Search Openode Agent"
             style={{
               flex: 1,
               background: 'transparent',

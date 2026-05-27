@@ -2,11 +2,11 @@ export const runtime = 'nodejs'
 
 import { getAgent } from '@/lib/agents'
 import { validateChatMessages } from '@/lib/validation'
-import { hasImageContent, extractImageAttachments, buildTextPrompt, sendViaOpenClaw } from '@/lib/anthropic'
+import { hasImageContent, extractImageAttachments, buildTextPrompt, sendViaOpenCode } from '@/lib/anthropic'
 import { getOpenAIClient } from '@/lib/openai'
 import type OpenAI from 'openai'
 
-const GATEWAY_TOKEN = process.env.OPENCLAW_GATEWAY_TOKEN || ''
+const GATEWAY_TOKEN = process.env.OPENCODE_GATEWAY_TOKEN || ''
 
 export async function POST(
   request: Request,
@@ -50,7 +50,7 @@ export async function POST(
     ? `${agent.soul}\n\nYou are speaking directly with ${operatorName}, your operator. Stay fully in character. Be concise — this is a live chat. 2-4 sentences unless detail is asked for. No em dashes.`
     : `You are ${agent.name}, ${agent.title}. Respond in character. Be concise. No em dashes.`
 
-  // When the LATEST user message contains images, use the OpenClaw gateway's
+  // When the LATEST user message contains images, use the OpenCode gateway's
   // chat.send pipeline. Only check the last message — older messages with images
   // should not force all future messages through this path.
   const lastUserMsg = [...messages].reverse().find(m => m.role === 'user')
@@ -60,7 +60,7 @@ export async function POST(
     const attachments = extractImageAttachments([lastUserMsg!])
     const textPrompt = buildTextPrompt(systemPrompt, messages)
 
-    const response = await sendViaOpenClaw({
+    const response = await sendViaOpenCode({
       gatewayToken: GATEWAY_TOKEN,
       message: textPrompt,
       attachments,
@@ -88,7 +88,7 @@ export async function POST(
 
   try {
     const stream = await openai.chat.completions.create({
-      model: agent.model || 'claude-sonnet-4-6',
+      model: 'openclaw',
       stream: true,
       messages: [
         { role: 'system' as const, content: systemPrompt },
@@ -128,9 +128,9 @@ export async function POST(
   } catch (err: unknown) {
     console.error('Chat API error:', err)
 
-    let userMessage = 'Chat failed. Make sure OpenClaw gateway is running.'
+    let userMessage = 'Chat failed. Make sure OpenCode gateway is running.'
     if (err instanceof Error && 'status' in err && (err as { status: number }).status === 405) {
-      userMessage = 'Gateway returned 405. Enable the HTTP endpoint: set gateway.http.endpoints.chatCompletions.enabled = true in ~/.openclaw/openclaw.json, then restart the gateway.'
+      userMessage = 'Gateway returned 405. Enable the HTTP endpoint: set gateway.http.endpoints.chatCompletions.enabled = true in ~/.opencode/opencode.json, then restart the gateway.'
     }
 
     return new Response(

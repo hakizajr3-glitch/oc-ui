@@ -14,7 +14,7 @@
 
 ## Scope check
 
-ClawPort is the **UI layer** for OpenClaw. If your change touches orchestration, agent execution, or runtime behavior, it likely belongs in [OpenClaw](https://openclaw.ai) instead. See [CONTRIBUTING.md](../CONTRIBUTING.md) for scope boundaries.
+Openode Agent is the **UI layer** for OpenCode. If your change touches orchestration, agent execution, or runtime behavior, it likely belongs in [OpenCode](https://opencode.ai) instead. See [CONTRIBUTING.md](../CONTRIBUTING.md) for scope boundaries.
 
 ## Screenshots / recordings (if applicable)
 

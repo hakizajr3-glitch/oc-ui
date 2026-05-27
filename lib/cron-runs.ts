@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, existsSync } from 'fs'
 import path from 'path'
 import { requireEnv } from '@/lib/env'
 
-/** Derive the cron runs directory from WORKSPACE_PATH (go up from workspace to .openclaw/cron/runs) */
+/** Derive the cron runs directory from WORKSPACE_PATH (go up from workspace to .opencode/cron/runs) */
 function getRunsDir(): string {
   return path.resolve(requireEnv('WORKSPACE_PATH'), '..', 'cron', 'runs')
 }

@@ -222,7 +222,7 @@ function EmptyState() {
         color: 'var(--text-primary)',
         letterSpacing: '-0.3px',
       }}>
-        ClawPort Messages
+        Openode Agent Messages
       </div>
       <div style={{
         fontSize: 'var(--text-subheadline)',

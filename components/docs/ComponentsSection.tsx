@@ -14,7 +14,7 @@ export function ComponentsSection() {
     <>
       <Heading>Components</Heading>
       <Paragraph>
-        ClawPort's component tree follows the standard Next.js App Router
+        Openode Agent's component tree follows the standard Next.js App Router
         pattern: providers wrap the entire app, layout components handle the
         sidebar and navigation, and each route renders its own page component.
       </Paragraph>
@@ -74,7 +74,7 @@ export function ComponentsSection() {
               <InlineCode>{"const { theme, setTheme } = useTheme()"}</InlineCode>
             </>,
             <>
-              Persists to <InlineCode>localStorage('clawport-theme')</InlineCode>,
+              Persists to <InlineCode>localStorage('oc-theme')</InlineCode>,
               defaults to 'dark'
             </>,
           ]}
@@ -96,7 +96,7 @@ export function ComponentsSection() {
             "Applies accent color CSS variables directly to document.documentElement",
             <>
               Persists to{" "}
-              <InlineCode>localStorage('clawport-settings')</InlineCode>
+              <InlineCode>localStorage('oc-settings')</InlineCode>
             </>,
           ]}
         />

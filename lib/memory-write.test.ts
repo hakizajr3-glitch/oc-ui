@@ -213,12 +213,12 @@ describe('writeMemoryFile', () => {
 
     const result = writeMemoryFile('MEMORY.md', '# Updated')
     expect(mockWriteFileSync).toHaveBeenCalledWith(
-      `${WS}/MEMORY.md.clawport-tmp`,
+      `${WS}/MEMORY.md.oc-tmp`,
       '# Updated\n',
       'utf-8'
     )
     expect(mockRenameSync).toHaveBeenCalledWith(
-      `${WS}/MEMORY.md.clawport-tmp`,
+      `${WS}/MEMORY.md.oc-tmp`,
       `${WS}/MEMORY.md`
     )
     expect(result.lastModified).toBeDefined()

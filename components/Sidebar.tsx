@@ -18,7 +18,7 @@ export function Sidebar() {
     // We trigger the search modal by simulating Cmd+K.
     // Instead, we expose a controlled open state via a custom event.
     // The GlobalSearch component listens for this.
-    window.dispatchEvent(new CustomEvent('clawport:open-search'));
+    window.dispatchEvent(new CustomEvent('oc:open-search'));
   }, []);
 
   return (
@@ -53,11 +53,11 @@ export function Sidebar() {
               />
             ) : (
               <img
-                src="/clawport-logo.png"
+                src="/oc-logo.svg"
                 alt=""
                 style={{
-                  width: '72px',
-                  height: '72px',
+                  width: '144px',
+                  height: '36px',
                   objectFit: 'contain',
                   flexShrink: 0,
                 }}
@@ -72,9 +72,7 @@ export function Sidebar() {
                   color: 'var(--text-primary)',
                 }}
               >
-                {(!settings.portalName || settings.portalName === 'ClawPort')
-                  ? <>Claw<span style={{ color: 'var(--accent)' }}>Port</span></>
-                  : settings.portalName}
+                {settings.portalName || 'Openode Agent'}
               </div>
               <div
                 style={{

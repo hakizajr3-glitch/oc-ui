@@ -135,8 +135,8 @@ const FLUSH_DEFAULTS: MemoryConfig['memoryFlush'] = {
 
 export function getMemoryConfig(): MemoryConfig {
   const workspacePath = requireEnv('WORKSPACE_PATH')
-  // openclaw.json is in the parent of the workspace directory
-  const configPath = join(dirname(workspacePath), 'openclaw.json')
+  // opencode.json is in the parent of the workspace directory
+  const configPath = join(dirname(workspacePath), 'opencode.json')
 
   if (!existsSync(configPath)) {
     return { memorySearch: SEARCH_DEFAULTS, memoryFlush: FLUSH_DEFAULTS, configFound: false }
@@ -208,7 +208,7 @@ export function getMemoryStatus(): MemoryStatus {
 
   let bin: string
   try {
-    bin = requireEnv('OPENCLAW_BIN')
+    bin = requireEnv('OPENCODE_BIN')
   } catch {
     return defaults
   }

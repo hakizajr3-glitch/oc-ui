@@ -33,7 +33,7 @@ import { getCrons, clearCronsCache } from './crons'
 beforeEach(() => {
   clearCronsCache()
   vi.clearAllMocks()
-  vi.stubEnv('OPENCLAW_BIN', '/usr/local/bin/openclaw')
+  vi.stubEnv('OPENCODE_BIN', '/usr/local/bin/opencode')
 })
 
 // --- Well-formed data ---
@@ -269,7 +269,7 @@ describe('getCrons - graceful degradation', () => {
     expect(result).toEqual([])
   })
 
-  it('returns empty array when OPENCLAW_BIN is not set', async () => {
+  it('returns empty array when OPENCODE_BIN is not set', async () => {
     vi.unstubAllEnvs()
     const result = await getCrons()
     expect(result).toEqual([])

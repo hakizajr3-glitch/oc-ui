@@ -343,7 +343,7 @@ export function computeOptimizationInsights(
       title: 'Use Batch API for scheduled jobs',
       description: `Batch API provides a flat 50% discount on all tokens with no minimum volume. Cron jobs that don't need real-time responses are ideal candidates. Stacks with prompt caching -- combined savings up to 95% on input costs.`,
       projectedSavings: totalCost * 0.5,
-      action: `I have ${runCosts.length} cron runs. The Batch API offers a 50% discount on all tokens and processes within 24 hours. Which of my cron jobs could use the Batch API instead of real-time calls? How do I configure this in OpenClaw? Can I combine Batch API with prompt caching for maximum savings?`,
+      action: `I have ${runCosts.length} cron runs. The Batch API offers a 50% discount on all tokens and processes within 24 hours. Which of my cron jobs could use the Batch API instead of real-time calls? How do I configure this in OpenCode? Can I combine Batch API with prompt caching for maximum savings?`,
     })
   }
 
@@ -459,7 +459,7 @@ export function buildCostAnalysisPrompt(summary: CostSummary, jobNames: Record<s
       ).join('\n')
     : '  None detected'
 
-  return `You are a cost optimization advisor for Claude Code agent teams running on OpenClaw. The user is likely on a Claude Max subscription ($100-200/month) with a 5-hour rolling usage window and weekly cap. Their primary constraint is throughput, not dollar cost. Help them get more done within their rate limits.
+  return `You are a cost optimization advisor for Claude Code agent teams running on OpenCode. The user is likely on a Claude Max subscription ($100-200/month) with a 5-hour rolling usage window and weekly cap. Their primary constraint is throughput, not dollar cost. Help them get more done within their rate limits.
 
 ## Context: Why This Matters
 Most Max plan users hit their 5-hour window or weekly cap before they hit a dollar amount. Every token saved is throughput reclaimed. Model selection and context management are the two highest-leverage optimizations because:

@@ -7,7 +7,7 @@ import { join } from 'path'
  *
  * Returns a cheap hash based on:
  *   - agents/ directory mtime + entry count
- *   - clawport/agents.json mtime (if exists)
+ *   - opencode/agents.json mtime (if exists)
  *   - root SOUL.md mtime (if exists)
  *
  * Avoids the expensive parts of loadRegistry() (reading file content,
@@ -36,8 +36,8 @@ export async function GET() {
     parts.push('no-agents-dir')
   }
 
-  // clawport/agents.json user override mtime
-  const userRegistry = join(workspacePath, 'clawport', 'agents.json')
+  // opencode/agents.json user override mtime
+  const userRegistry = join(workspacePath, 'opencode', 'agents.json')
   if (existsSync(userRegistry)) {
     try {
       parts.push(statSync(userRegistry).mtimeMs)

@@ -15,9 +15,9 @@ export function GettingStartedSection() {
     <>
       <Heading>Getting Started</Heading>
       <Paragraph>
-        This guide walks you through getting ClawPort running against your own
-        OpenClaw instance. ClawPort is a Next.js 16 dashboard for managing,
-        monitoring, and talking directly to your OpenClaw AI agents.
+        This guide walks you through getting Openode Agent running against your own
+        OpenCode instance. Openode Agent is a Next.js 16 dashboard for managing,
+        monitoring, and talking directly to your OpenCode AI agents.
       </Paragraph>
 
       <SubHeading>Prerequisites</SubHeading>
@@ -28,35 +28,35 @@ export function GettingStartedSection() {
             -- verify with <InlineCode>node -v</InlineCode>
           </>,
           <>
-            <strong style={{ color: "var(--text-primary)" }}>OpenClaw</strong>{" "}
-            -- installed and working: <InlineCode>openclaw --version</InlineCode>
+            <strong style={{ color: "var(--text-primary)" }}>OpenCode</strong>{" "}
+            -- installed and working: <InlineCode>opencode --version</InlineCode>
           </>,
           <>
             <strong style={{ color: "var(--text-primary)" }}>
-              OpenClaw gateway running
+              OpenCode gateway running
             </strong>{" "}
-            -- ClawPort talks to the gateway at{" "}
+            -- Openode Agent talks to the gateway at{" "}
             <InlineCode>localhost:18789</InlineCode> by default (configurable via{" "}
-            <InlineCode>OPENCLAW_GATEWAY_PORT</InlineCode>)
+            <InlineCode>OPENCODE_GATEWAY_PORT</InlineCode>)
           </>,
         ]}
       />
 
       <SubHeading>Quick Start (npm)</SubHeading>
       <Callout type="note">
-        The npm package is <InlineCode>clawport-ui</InlineCode>. The CLI command
-        is <InlineCode>clawport</InlineCode>. Do not install the unrelated{" "}
-        <InlineCode>clawport</InlineCode> package.
+        The npm package is <InlineCode>oc-ui</InlineCode>. The CLI command
+        is <InlineCode>opencode</InlineCode>. Do not install the unrelated{" "}
+        <InlineCode>opencode</InlineCode> package.
       </Callout>
       <CodeBlock title="terminal">
-        {`# Install globally (package: clawport-ui, command: clawport)
-npm install -g clawport-ui
+        {`# Install globally (package: oc-ui, command: opencode)
+npm install -g oc-ui
 
-# Run the setup wizard (auto-detects your OpenClaw config)
-clawport setup
+# Run the setup wizard (auto-detects your OpenCode config)
+opencode setup
 
 # Start the dev server
-clawport dev`}
+opencode dev`}
       </CodeBlock>
       <Callout type="warning">
         If you get <InlineCode>EACCES: permission denied</InlineCode> or{" "}
@@ -70,13 +70,13 @@ clawport dev`}
       <SubHeading>Quick Start (from source)</SubHeading>
       <CodeBlock title="terminal">
         {`# Clone the repo
-git clone https://github.com/JohnRiceML/clawport-ui.git
-cd clawport-ui
+git clone https://github.com/JohnRiceML/oc-ui.git
+cd oc-ui
 
 # Install dependencies
 npm install
 
-# Auto-detect your OpenClaw config and write .env.local
+# Auto-detect your OpenCode config and write .env.local
 npm run setup
 
 # Start the dev server
@@ -93,8 +93,8 @@ npm run dev`}
         The fastest way to configure is the auto-setup script:{" "}
         <InlineCode>npm run setup</InlineCode>. It auto-detects your{" "}
         <InlineCode>WORKSPACE_PATH</InlineCode>,{" "}
-        <InlineCode>OPENCLAW_BIN</InlineCode>, and gateway token from your local
-        OpenClaw installation.
+        <InlineCode>OPENCODE_BIN</InlineCode>, and gateway token from your local
+        OpenCode installation.
       </Paragraph>
       <Paragraph>
         To configure manually, copy the template and edit:
@@ -107,15 +107,15 @@ npm run dev`}
           [
             <InlineCode key="ws">WORKSPACE_PATH</InlineCode>,
             "Yes",
-            "Path to your OpenClaw workspace directory (default: ~/.openclaw/workspace)",
+            "Path to your OpenCode workspace directory (default: ~/.opencode/workspace)",
           ],
           [
-            <InlineCode key="bin">OPENCLAW_BIN</InlineCode>,
+            <InlineCode key="bin">OPENCODE_BIN</InlineCode>,
             "Yes",
-            "Absolute path to the openclaw CLI binary",
+            "Absolute path to the opencode CLI binary",
           ],
           [
-            <InlineCode key="tok">OPENCLAW_GATEWAY_TOKEN</InlineCode>,
+            <InlineCode key="tok">OPENCODE_GATEWAY_TOKEN</InlineCode>,
             "Yes",
             "Token that authenticates all API calls to the gateway",
           ],
@@ -129,7 +129,7 @@ npm run dev`}
 
       <Callout type="tip">
         No separate AI API keys are needed. All AI calls (chat, vision, TTS,
-        transcription) route through the OpenClaw gateway. One subscription, one
+        transcription) route through the OpenCode gateway. One subscription, one
         token.
       </Callout>
 
@@ -138,20 +138,20 @@ npm run dev`}
         items={[
           <>
             <strong style={{ color: "var(--text-primary)" }}>WORKSPACE_PATH</strong>:{" "}
-            Run <InlineCode>ls ~/.openclaw/workspace</InlineCode> to verify.
+            Run <InlineCode>ls ~/.opencode/workspace</InlineCode> to verify.
             You should see files like <InlineCode>SOUL.md</InlineCode>, an{" "}
             <InlineCode>agents/</InlineCode> directory, and a{" "}
             <InlineCode>memory/</InlineCode> directory.
           </>,
           <>
-            <strong style={{ color: "var(--text-primary)" }}>OPENCLAW_BIN</strong>:{" "}
-            Run <InlineCode>which openclaw</InlineCode> and use the full path.
+            <strong style={{ color: "var(--text-primary)" }}>OPENCODE_BIN</strong>:{" "}
+            Run <InlineCode>which opencode</InlineCode> and use the full path.
           </>,
           <>
             <strong style={{ color: "var(--text-primary)" }}>
-              OPENCLAW_GATEWAY_TOKEN
+              OPENCODE_GATEWAY_TOKEN
             </strong>
-            : Run <InlineCode>openclaw gateway status</InlineCode> to view your
+            : Run <InlineCode>opencode gateway status</InlineCode> to view your
             gateway configuration including the token.
           </>,
         ]}
@@ -159,20 +159,20 @@ npm run dev`}
 
       <SubHeading>Start the Gateway</SubHeading>
       <Paragraph>
-        ClawPort expects the OpenClaw gateway running at{" "}
+        Openode Agent expects the OpenCode gateway running at{" "}
         <InlineCode>localhost:18789</InlineCode> (or your custom port). Start it in a separate terminal:
       </Paragraph>
-      <CodeBlock>{`openclaw gateway run`}</CodeBlock>
+      <CodeBlock>{`opencode gateway run`}</CodeBlock>
       <Callout type="warning">
         The gateway's HTTP chat completions endpoint is disabled by default.
-        Running <InlineCode>clawport setup</InlineCode> will detect this and
+        Running <InlineCode>opencode setup</InlineCode> will detect this and
         offer to enable it automatically. If chat returns a 405 error, see the
         Troubleshooting section.
       </Callout>
 
       <SubHeading>First-Run Onboarding</SubHeading>
       <Paragraph>
-        On your first visit, ClawPort launches the onboarding wizard (5 steps):
+        On your first visit, Openode Agent launches the onboarding wizard (5 steps):
       </Paragraph>
       <NumberedList
         items={[

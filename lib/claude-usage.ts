@@ -4,7 +4,7 @@ import { join } from 'path'
 import type { ClaudeCodeUsage } from '@/lib/types'
 
 const ANTHROPIC_USAGE_URL = 'https://api.anthropic.com/api/oauth/usage'
-const CACHE_PATH = join(process.env.HOME ?? '/tmp', '.cache', 'clawport-ui', 'usage.json')
+const CACHE_PATH = join(process.env.HOME ?? '/tmp', '.cache', 'oc-ui', 'usage.json')
 const MAX_RETRIES = 3
 const RETRY_DELAYS = [2000, 5000, 10000] // escalating backoffs
 
@@ -21,7 +21,7 @@ function readCache(): ClaudeCodeUsage | null {
 function writeCache(usage: ClaudeCodeUsage): void {
   if (usage.fiveHour.utilization === 0 && usage.sevenDay.utilization === 0) return
   try {
-    mkdirSync(join(process.env.HOME ?? '/tmp', '.cache', 'clawport-ui'), { recursive: true })
+    mkdirSync(join(process.env.HOME ?? '/tmp', '.cache', 'oc-ui'), { recursive: true })
     writeFileSync(CACHE_PATH, JSON.stringify(usage))
   } catch { /* best effort */ }
 }

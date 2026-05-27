@@ -459,7 +459,7 @@ function ConfigPanel({ config }: { config: MemoryConfig }) {
             marginBottom: "var(--space-3)",
           }}
         >
-          Using OpenClaw defaults (no explicit memorySearch config)
+          Using OpenCode defaults (no explicit memorySearch config)
         </div>
       )}
 
@@ -1004,7 +1004,7 @@ function FlushSection({ config }: { config: MemoryConfig }) {
           margin: 0,
         }}
       >
-        When enabled, OpenClaw compacts conversation context by flushing
+        When enabled, OpenCode compacts conversation context by flushing
         important facts to memory files when the context reaches{" "}
         <strong style={{ color: "var(--text-primary)" }}>
           {(mf.softThresholdTokens / 1000).toFixed(0)}k tokens

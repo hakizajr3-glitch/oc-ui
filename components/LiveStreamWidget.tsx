@@ -9,7 +9,7 @@ import { useSettings } from '@/app/settings-provider'
 /* ── Constants ────────────────────────────────────────────────── */
 
 const MAX_LINES = 500
-const WIDGET_EVENT = 'clawport:open-stream-widget'
+const WIDGET_EVENT = 'oc:open-stream-widget'
 
 const LEVELS = ['info', 'warn', 'error', 'debug'] as const
 type Level = typeof LEVELS[number]

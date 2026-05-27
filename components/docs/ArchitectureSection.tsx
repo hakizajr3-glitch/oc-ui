@@ -15,10 +15,10 @@ export function ArchitectureSection() {
     <>
       <Heading>Architecture</Heading>
       <Paragraph>
-        ClawPort is a Next.js 16 dashboard for managing OpenClaw AI agents. It
+        Openode Agent is a Next.js 16 dashboard for managing OpenCode AI agents. It
         provides an org chart (Org Map), direct agent chat with multimodal
         support, cron monitoring, kanban task board, and memory browsing. All AI
-        calls route through the OpenClaw gateway -- no separate API keys needed.
+        calls route through the OpenCode gateway -- no separate API keys needed.
       </Paragraph>
 
       <SubHeading>Tech Stack</SubHeading>
@@ -28,7 +28,7 @@ export function ArchitectureSection() {
           "React 19.2.3, TypeScript 5",
           "Tailwind CSS 4 with CSS custom properties for theming",
           "Vitest 4 with jsdom environment (17 suites, 288 tests)",
-          "OpenAI SDK (routed to Claude via OpenClaw gateway, default port 18789)",
+          "OpenAI SDK (routed to Claude via OpenCode gateway, default port 18789)",
           "React Flow (@xyflow/react) for org chart",
         ]}
       />
@@ -36,7 +36,7 @@ export function ArchitectureSection() {
       <SubHeading>Agent Registry Resolution</SubHeading>
       <CodeBlock>
         {`loadRegistry() checks:
-  1. $WORKSPACE_PATH/clawport/agents.json  (user override)
+  1. $WORKSPACE_PATH/opencode/agents.json  (user override)
   2. Bundled lib/agents.json            (default)`}
       </CodeBlock>
       <Paragraph>
@@ -65,8 +65,8 @@ export function ArchitectureSection() {
   -> base64 data URL in message
   -> POST /api/chat/[id]
   -> Detects image in LATEST user message only (not history)
-  -> execFile: openclaw gateway call chat.send --params <json> --token <token>
-  -> Polls: openclaw gateway call chat.history every 2s
+  -> execFile: opencode gateway call chat.send --params <json> --token <token>
+  -> Polls: opencode gateway call chat.history every 2s
   -> Matches response by timestamp >= sendTs
   -> Returns assistant text via SSE`}
       </CodeBlock>
@@ -113,7 +113,7 @@ export function ArchitectureSection() {
       <SubHeading>operatorName Flow</SubHeading>
       <CodeBlock>
         {`OnboardingWizard / Settings page
-  -> ClawPortSettings.operatorName (localStorage)
+  -> OpenodeAgentSettings.operatorName (localStorage)
   -> settings-provider.tsx (React context)
   -> NavLinks.tsx (dynamic initials + display name)
   -> ConversationView.tsx (sends operatorName in POST body)
@@ -133,7 +133,7 @@ export function ArchitectureSection() {
   kanban/page.tsx       -- Task board
   crons/page.tsx        -- Cron job monitor
   memory/page.tsx       -- Memory file browser
-  settings/page.tsx     -- ClawPort personalization
+  settings/page.tsx     -- Openode Agent personalization
   docs/page.tsx         -- Documentation browser
   api/
     agents/route.ts     -- GET agents from registry
@@ -161,7 +161,7 @@ lib/
   agents-registry.ts    -- Registry loader
   anthropic.ts          -- Vision pipeline (send + poll)
   conversations.ts      -- Conversation store (localStorage)
-  settings.ts           -- ClawPortSettings type + persistence
+  settings.ts           -- OpenodeAgentSettings type + persistence
   themes.ts             -- Theme definitions
   types.ts              -- Shared TypeScript types`}
       </CodeBlock>
@@ -180,7 +180,7 @@ lib/
           ],
           [
             <InlineCode key="an">lib/anthropic.ts</InlineCode>,
-            "Vision pipeline: hasImageContent, sendViaOpenClaw (send + poll), execCli",
+            "Vision pipeline: hasImageContent, sendViaOpenCode (send + poll), execCli",
           ],
           [
             <InlineCode key="c">lib/conversations.ts</InlineCode>,
@@ -196,7 +196,7 @@ lib/
           ],
           [
             <InlineCode key="s">lib/settings.ts</InlineCode>,
-            "ClawPortSettings type, loadSettings(), saveSettings() (localStorage)",
+            "OpenodeAgentSettings type, loadSettings(), saveSettings() (localStorage)",
           ],
           [
             <InlineCode key="v">lib/validation.ts</InlineCode>,

@@ -17,9 +17,9 @@ describe('extractJson', () => {
     const raw = `agents.defaults.memorySearch.query.hybrid: Unrecognized keys: "mmr", "temporalDecay"
 commands: Unrecognized key: "ownerDisplay"
 hooks: Unrecognized key: "allowedAgentIds"
-[{"id":"main","workspace":"/home/user/.openclaw/workspace"}]`
+[{"id":"main","workspace":"/home/user/.opencode/workspace"}]`
     const result = extractJson(raw)
-    expect(result).toEqual([{ id: 'main', workspace: '/home/user/.openclaw/workspace' }])
+    expect(result).toEqual([{ id: 'main', workspace: '/home/user/.opencode/workspace' }])
   })
 
   it('strips validation warnings before JSON object', () => {

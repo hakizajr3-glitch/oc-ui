@@ -15,14 +15,14 @@ export function AgentsSection() {
     <>
       <Heading>Agents</Heading>
       <Paragraph>
-        ClawPort automatically discovers your agents from your OpenClaw
+        Openode Agent automatically discovers your agents from your OpenCode
         workspace. No configuration is needed -- if you have agents in your
-        workspace, ClawPort will find and display them.
+        workspace, Openode Agent will find and display them.
       </Paragraph>
 
       <SubHeading>Auto-Discovery (Default)</SubHeading>
       <Paragraph>
-        ClawPort scans <InlineCode>$WORKSPACE_PATH/agents/</InlineCode> for
+        Openode Agent scans <InlineCode>$WORKSPACE_PATH/agents/</InlineCode> for
         subdirectories containing a <InlineCode>SOUL.md</InlineCode> file. Each
         becomes an agent with:
       </Paragraph>
@@ -57,9 +57,9 @@ export function AgentsSection() {
         For full control over names, colors, emoji, hierarchy, and tools, create
         a file at:
       </Paragraph>
-      <CodeBlock>{`$WORKSPACE_PATH/clawport/agents.json`}</CodeBlock>
+      <CodeBlock>{`$WORKSPACE_PATH/opencode/agents.json`}</CodeBlock>
       <Paragraph>
-        ClawPort checks for this file on every request. If it exists, it
+        Openode Agent checks for this file on every request. If it exists, it
         replaces auto-discovery entirely. If it's missing or contains invalid
         JSON, auto-discovery is used instead.
       </Paragraph>
@@ -207,7 +207,7 @@ export function AgentsSection() {
         items={[
           <>
             <strong style={{ color: "var(--text-primary)" }}>User override</strong>{" "}
-            -- <InlineCode>$WORKSPACE_PATH/clawport/agents.json</InlineCode> (if
+            -- <InlineCode>$WORKSPACE_PATH/opencode/agents.json</InlineCode> (if
             exists and valid JSON).
           </>,
           <>
@@ -233,7 +233,7 @@ export function AgentsSection() {
       <Paragraph>
         Each agent can have per-agent emoji and/or profile image overrides via
         the Settings page. These are stored in{" "}
-        <InlineCode>ClawPortSettings.agentOverrides</InlineCode> keyed by agent ID.
+        <InlineCode>OpenodeAgentSettings.agentOverrides</InlineCode> keyed by agent ID.
         The <InlineCode>getAgentDisplay()</InlineCode> function resolves the
         effective visual for each agent, considering overrides.
       </Paragraph>

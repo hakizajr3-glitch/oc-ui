@@ -156,9 +156,9 @@ export function ApiReferenceSection() {
       {/* ── GET /api/crons ─────────────────────────────────────── */}
       <SubHeading>GET /api/crons</SubHeading>
       <Paragraph>
-        Returns all cron jobs registered with OpenClaw, enriched with schedule
+        Returns all cron jobs registered with OpenCode, enriched with schedule
         descriptions, agent ownership, and delivery config. Runs{" "}
-        <InlineCode>openclaw cron list --json</InlineCode> via the CLI.
+        <InlineCode>opencode cron list --json</InlineCode> via the CLI.
       </Paragraph>
 
       {/* ── GET /api/cron-runs ─────────────────────────────────── */}
@@ -181,7 +181,7 @@ export function ApiReferenceSection() {
       {/* ── POST /api/tts ──────────────────────────────────────── */}
       <SubHeading>POST /api/tts</SubHeading>
       <Paragraph>
-        Converts text to speech audio using the OpenClaw gateway's TTS endpoint.
+        Converts text to speech audio using the OpenCode gateway's TTS endpoint.
       </Paragraph>
       <Table
         headers={["Field", "Type", "Required", "Description"]}

@@ -1,4 +1,4 @@
-// Shared types for ClawPort
+// Shared types for Openode Agent
 
 export interface Agent {
   id: string               // slug, e.g. "vera"

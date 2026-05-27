@@ -1,6 +1,6 @@
-# ClawPort -- Theming, Settings & Customization Guide
+# Openode Agent -- Theming, Settings & Customization Guide
 
-This document covers ClawPort's visual theming system, settings architecture, and step-by-step
+This document covers Openode Agent's visual theming system, settings architecture, and step-by-step
 instructions for extending both. Everything is driven by CSS custom properties and two React
 context providers: `ThemeProvider` and `SettingsProvider`.
 
@@ -16,7 +16,7 @@ context providers: `ThemeProvider` and `SettingsProvider`.
    - [Theme-Specific Overrides](#theme-specific-overrides)
    - [How to Add a New Theme](#how-to-add-a-new-theme)
 2. [Settings](#settings)
-   - [ClawPortSettings Interface](#clawportsettings-interface)
+   - [OpenodeAgentSettings Interface](#opencodesettings-interface)
    - [localStorage Persistence](#localstorage-persistence)
    - [SettingsProvider API](#settingsprovider-api)
    - [Accent Color CSS Variables](#accent-color-css-variables)
@@ -34,7 +34,7 @@ context providers: `ThemeProvider` and `SettingsProvider`.
 
 ### Available Themes
 
-ClawPort ships with five themes. Each has an ID, a human-readable label, and an emoji used in the
+Openode Agent ships with five themes. Each has an ID, a human-readable label, and an emoji used in the
 onboarding wizard and theme picker.
 
 | ID       | Label    | Emoji | Description                                |
@@ -72,7 +72,7 @@ The theme system uses three layers:
    or utility classes. No Tailwind color classes are used directly.
 
 3. **ThemeProvider** (`app/providers.tsx`) -- A React context that manages theme state. On mount
-   it reads from `localStorage` key `clawport-theme`. When the user picks a theme, it:
+   it reads from `localStorage` key `oc-theme`. When the user picks a theme, it:
    - Updates React state
    - Writes to `localStorage`
    - Removes the existing `data-theme` attribute
@@ -84,7 +84,7 @@ The theme system uses three layers:
 // app/providers.tsx (simplified)
 function apply(t: ThemeId) {
   setThemeState(t);
-  localStorage.setItem('clawport-theme', t);
+  localStorage.setItem('oc-theme', t);
   const html = document.documentElement;
   html.removeAttribute('data-theme');
   if (t === 'system') {
@@ -301,7 +301,7 @@ The `system` theme has two layers:
    explicit theme.
 
 Note: There is currently no `matchMedia` listener for live OS theme changes. If the user
-switches their OS theme while ClawPort is open, they need to re-select `system` or reload.
+switches their OS theme while Openode Agent is open, they need to re-select `system` or reload.
 
 ### Theme-Specific Overrides
 
@@ -383,7 +383,7 @@ modifies React Flow edge stroke:
 
 ## Settings
 
-### ClawPortSettings Interface
+### OpenodeAgentSettings Interface
 
 Defined in `lib/settings.ts`:
 
@@ -393,7 +393,7 @@ export interface AgentOverride {
   profileImage?: string // base64 data URL
 }
 
-export interface ClawPortSettings {
+export interface OpenodeAgentSettings {
   accentColor: string | null
   portalName: string | null
   portalSubtitle: string | null
@@ -409,7 +409,7 @@ export interface ClawPortSettings {
 | Field            | Type                              | Default | Description |
 |------------------|-----------------------------------|---------|-------------|
 | `accentColor`    | `string \| null`                  | `null`  | Hex color string (e.g., `"#3B82F6"`). When `null`, the theme's built-in `--accent` is used. |
-| `portalName`      | `string \| null`                  | `null`  | Custom name displayed in the sidebar header. Falls back to "ClawPort". |
+| `portalName`      | `string \| null`                  | `null`  | Custom name displayed in the sidebar header. Falls back to "Openode Agent". |
 | `portalSubtitle`  | `string \| null`                  | `null`  | Subtitle below the name. Falls back to "Command Centre". |
 | `portalEmoji`     | `string \| null`                  | `null`  | Emoji displayed in the sidebar logo. Falls back to the castle emoji. |
 | `portalIcon`      | `string \| null`                  | `null`  | Base64 JPEG data URL for a custom sidebar icon image. Overrides the emoji when set. |
@@ -420,16 +420,16 @@ export interface ClawPortSettings {
 
 ### localStorage Persistence
 
-Settings are stored under the key `'clawport-settings'` as a JSON string.
+Settings are stored under the key `'oc-settings'` as a JSON string.
 
 ```
-localStorage key: 'clawport-settings'
-Format: JSON-serialized ClawPortSettings object
+localStorage key: 'oc-settings'
+Format: JSON-serialized OpenodeAgentSettings object
 ```
 
-Theme is stored separately under key `'clawport-theme'` (managed by ThemeProvider).
+Theme is stored separately under key `'oc-theme'` (managed by ThemeProvider).
 
-Onboarding completion is tracked under key `'clawport-onboarded'` (value `'1'`).
+Onboarding completion is tracked under key `'oc-onboarded'` (value `'1'`).
 
 **Load behavior** (`loadSettings()`):
 
@@ -452,7 +452,7 @@ mutations via React context. Access it with the `useSettings()` hook.
 import { useSettings } from '@/app/settings-provider';
 
 const {
-  settings,              // ClawPortSettings (read-only snapshot)
+  settings,              // OpenodeAgentSettings (read-only snapshot)
   setAccentColor,        // (color: string | null) => void
   setPortalName,          // (name: string | null) => void
   setPortalSubtitle,      // (subtitle: string | null) => void
@@ -630,10 +630,10 @@ settings will not be affected (their inline style override takes precedence).
 
 Follow this sequence to add a new boolean setting called `compactMode`:
 
-**Step 1: Types** -- Add the field to `ClawPortSettings` in `lib/settings.ts`:
+**Step 1: Types** -- Add the field to `OpenodeAgentSettings` in `lib/settings.ts`:
 
 ```ts
-export interface ClawPortSettings {
+export interface OpenodeAgentSettings {
   // ...existing fields
   compactMode: boolean
 }
@@ -642,7 +642,7 @@ export interface ClawPortSettings {
 **Step 2: Defaults** -- Add the default value:
 
 ```ts
-export const DEFAULTS: ClawPortSettings = {
+export const DEFAULTS: OpenodeAgentSettings = {
   // ...existing defaults
   compactMode: false,
 }
@@ -745,7 +745,7 @@ e. Update `resetAll` to include the new field.
 
 ### CSS Custom Property Naming Conventions
 
-ClawPort follows a consistent naming pattern for all CSS variables:
+Openode Agent follows a consistent naming pattern for all CSS variables:
 
 | Prefix        | Category                       | Examples                           |
 |---------------|--------------------------------|------------------------------------|
@@ -789,7 +789,7 @@ ClawPort follows a consistent naming pattern for all CSS variables:
 | `app/globals.css`              | All CSS custom properties, theme definitions, keyframes, utility classes |
 | `lib/themes.ts`                | Theme IDs, labels, emojis (`THEMES` array and `ThemeId` type) |
 | `app/providers.tsx`            | `ThemeProvider` -- manages `data-theme` attribute and localStorage |
-| `lib/settings.ts`              | `ClawPortSettings` interface, `DEFAULTS`, `loadSettings()`, `saveSettings()`, `hexToAccentFill()` |
+| `lib/settings.ts`              | `OpenodeAgentSettings` interface, `DEFAULTS`, `loadSettings()`, `saveSettings()`, `hexToAccentFill()` |
 | `app/settings-provider.tsx`    | `SettingsProvider` -- all setter callbacks, accent color CSS variable application |
 | `app/settings/page.tsx`        | Settings UI -- accent color, branding, agent customization, reset |
 | `components/OnboardingWizard.tsx` | First-run wizard -- applies theme, accent color, and branding settings |

@@ -83,9 +83,9 @@ describe('OnboardingWizard first-run detection', () => {
     const { container } = renderWizard()
 
     await waitFor(() => {
-      expect(container.textContent).toContain('Welcome to ClawPort')
+      expect(container.textContent).toContain('Welcome to Openode Agent')
     })
-    expect(localStorage.getItem('clawport-onboarded')).toBeNull()
+    expect(localStorage.getItem('oc-onboarded')).toBeNull()
   })
 
   it('hides wizard and sets localStorage when no flag but server says onboarded', async () => {
@@ -94,14 +94,14 @@ describe('OnboardingWizard first-run detection', () => {
     const { container } = renderWizard()
 
     await waitFor(() => {
-      expect(localStorage.getItem('clawport-onboarded')).toBe('1')
+      expect(localStorage.getItem('oc-onboarded')).toBe('1')
     })
     // Wizard should NOT be visible (returns null)
-    expect(container.textContent).not.toContain('Welcome to ClawPort')
+    expect(container.textContent).not.toContain('Welcome to Openode Agent')
   })
 
   it('hides wizard when localStorage flag set and server confirms onboarded', async () => {
-    localStorage.setItem('clawport-onboarded', '1')
+    localStorage.setItem('oc-onboarded', '1')
     mockFetchOnboarded.mockResolvedValue(true)
 
     const { container } = renderWizard()
@@ -109,27 +109,27 @@ describe('OnboardingWizard first-run detection', () => {
     await waitFor(() => {
       expect(mockFetchOnboarded).toHaveBeenCalled()
     })
-    expect(container.textContent).not.toContain('Welcome to ClawPort')
-    expect(localStorage.getItem('clawport-onboarded')).toBe('1')
+    expect(container.textContent).not.toContain('Welcome to Openode Agent')
+    expect(localStorage.getItem('oc-onboarded')).toBe('1')
   })
 
   // THE KEY BUG FIX TEST: workspace moved, server says not onboarded,
   // but localStorage still has the stale flag
   it('shows wizard when localStorage flag is set but server says NOT onboarded (workspace moved)', async () => {
-    localStorage.setItem('clawport-onboarded', '1')
+    localStorage.setItem('oc-onboarded', '1')
     mockFetchOnboarded.mockResolvedValue(false)
 
     const { container } = renderWizard()
 
     await waitFor(() => {
-      expect(container.textContent).toContain('Welcome to ClawPort')
+      expect(container.textContent).toContain('Welcome to Openode Agent')
     })
     // Stale localStorage flag should be cleared
-    expect(localStorage.getItem('clawport-onboarded')).toBeNull()
+    expect(localStorage.getItem('oc-onboarded')).toBeNull()
   })
 
   it('trusts localStorage when server is unreachable (existing user, gateway down)', async () => {
-    localStorage.setItem('clawport-onboarded', '1')
+    localStorage.setItem('oc-onboarded', '1')
     mockFetchOnboarded.mockRejectedValue(new Error('Network error'))
 
     const { container } = renderWizard()
@@ -138,8 +138,8 @@ describe('OnboardingWizard first-run detection', () => {
       expect(mockFetchOnboarded).toHaveBeenCalled()
     })
     // Should NOT show wizard -- trust the localStorage flag
-    expect(container.textContent).not.toContain('Welcome to ClawPort')
-    expect(localStorage.getItem('clawport-onboarded')).toBe('1')
+    expect(container.textContent).not.toContain('Welcome to Openode Agent')
+    expect(localStorage.getItem('oc-onboarded')).toBe('1')
   })
 
   it('shows wizard when no localStorage flag and server is unreachable (fresh install)', async () => {
@@ -148,19 +148,19 @@ describe('OnboardingWizard first-run detection', () => {
     const { container } = renderWizard()
 
     await waitFor(() => {
-      expect(container.textContent).toContain('Welcome to ClawPort')
+      expect(container.textContent).toContain('Welcome to Openode Agent')
     })
   })
 
   it('always shows wizard when forceOpen is true regardless of flags', async () => {
-    localStorage.setItem('clawport-onboarded', '1')
+    localStorage.setItem('oc-onboarded', '1')
     // fetchOnboarded should NOT even be called with forceOpen
     mockFetchOnboarded.mockResolvedValue(true)
 
     const { container } = renderWizard({ forceOpen: true })
 
     await waitFor(() => {
-      expect(container.textContent).toContain('Welcome to ClawPort')
+      expect(container.textContent).toContain('Welcome to Openode Agent')
     })
     // forceOpen skips the server check entirely
     expect(mockFetchOnboarded).not.toHaveBeenCalled()

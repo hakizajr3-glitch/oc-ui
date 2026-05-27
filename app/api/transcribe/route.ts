@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error('Transcription error:', err)
     return Response.json(
-      { error: 'Transcription failed. Check OpenClaw gateway.' },
+      { error: 'Transcription failed. Check OpenCode gateway.' },
       { status: 500 }
     )
   }

@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import type { Agent } from '@/lib/types'
 import {
-  type ClawPortSettings,
+  type OpenodeAgentSettings,
   type AgentOverride,
   DEFAULTS,
   loadSettings,
@@ -19,7 +19,7 @@ interface AgentDisplay {
 }
 
 interface SettingsContextValue {
-  settings: ClawPortSettings
+  settings: OpenodeAgentSettings
   setAccentColor: (color: string | null) => void
   setPortalName: (name: string | null) => void
   setPortalSubtitle: (subtitle: string | null) => void
@@ -55,7 +55,7 @@ const SettingsContext = createContext<SettingsContextValue>({
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
   // Initialize with defaults so server and client render the same HTML.
   // Hydrate from localStorage after mount to avoid hydration mismatch.
-  const [settings, setSettings] = useState<ClawPortSettings>({ ...DEFAULTS })
+  const [settings, setSettings] = useState<OpenodeAgentSettings>({ ...DEFAULTS })
 
   useEffect(() => {
     setSettings(loadSettings())
@@ -75,7 +75,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     }
   }, [settings.accentColor])
 
-  const update = useCallback((next: ClawPortSettings) => {
+  const update = useCallback((next: OpenodeAgentSettings) => {
     setSettings(next)
     saveSettings(next)
   }, [])
@@ -178,7 +178,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
   )
 
   const resetAll = useCallback(() => {
-    const defaults: ClawPortSettings = {
+    const defaults: OpenodeAgentSettings = {
       accentColor: null,
       portalName: null,
       portalSubtitle: null,

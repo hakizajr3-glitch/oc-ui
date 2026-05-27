@@ -4,7 +4,7 @@ import {
   hasImageContent,
   extractImageAttachments,
   buildTextPrompt,
-  sendViaOpenClaw,
+  sendViaOpenCode,
   execCli,
 } from './anthropic'
 import type { ApiMessage } from './validation'
@@ -209,7 +209,7 @@ describe('execCli', () => {
       (cb as (err: Error | null, stdout: string, stderr: string) => void)(null, 'output', '')
       return {} as ReturnType<typeof mockExecFile>
     })
-    const result = await execCli('/usr/bin/openclaw', ['arg1'], 5000)
+    const result = await execCli('/usr/bin/opencode', ['arg1'], 5000)
     expect(result).toBe('output')
   })
 
@@ -218,16 +218,16 @@ describe('execCli', () => {
       (cb as (err: Error | null, stdout: string, stderr: string) => void)(new Error('fail'), '', '')
       return {} as ReturnType<typeof mockExecFile>
     })
-    const result = await execCli('/usr/bin/openclaw', ['arg1'], 5000)
+    const result = await execCli('/usr/bin/opencode', ['arg1'], 5000)
     expect(result).toBeNull()
   })
 })
 
-// --- sendViaOpenClaw ---
+// --- sendViaOpenCode ---
 
-describe('sendViaOpenClaw', () => {
+describe('sendViaOpenCode', () => {
   beforeEach(() => {
-    vi.stubEnv('OPENCLAW_BIN', '/usr/bin/openclaw')
+    vi.stubEnv('OPENCODE_BIN', '/usr/bin/opencode')
     vi.mocked(mockExecFile).mockReset()
     vi.useFakeTimers({ shouldAdvanceTime: true })
   })
@@ -286,7 +286,7 @@ describe('sendViaOpenClaw', () => {
       return {} as ReturnType<typeof mockExecFile>
     })
 
-    const result = await sendViaOpenClaw({
+    const result = await sendViaOpenCode({
       gatewayToken: 'test-token',
       message: 'describe this image',
       attachments: [{ mimeType: 'image/png', content: 'base64data' }],
@@ -307,7 +307,7 @@ describe('sendViaOpenClaw', () => {
       return {} as ReturnType<typeof mockExecFile>
     })
 
-    const result = await sendViaOpenClaw({
+    const result = await sendViaOpenCode({
       gatewayToken: 'test-token',
       message: 'test',
       attachments: [],
@@ -326,7 +326,7 @@ describe('sendViaOpenClaw', () => {
       return {} as ReturnType<typeof mockExecFile>
     })
 
-    const result = await sendViaOpenClaw({
+    const result = await sendViaOpenCode({
       gatewayToken: 'test-token',
       message: 'test',
       attachments: [],
@@ -361,7 +361,7 @@ describe('sendViaOpenClaw', () => {
       return {} as ReturnType<typeof mockExecFile>
     })
 
-    await sendViaOpenClaw({
+    await sendViaOpenCode({
       gatewayToken: 'my-token',
       message: 'describe this',
       attachments: [{ mimeType: 'image/jpeg', content: 'imgdata' }],
@@ -374,7 +374,7 @@ describe('sendViaOpenClaw', () => {
     )
     expect(sendCall).toBeTruthy()
     const [bin, args] = sendCall!
-    expect(bin).toBe('/usr/bin/openclaw')
+    expect(bin).toBe('/usr/bin/opencode')
     expect(args).toContain('--token')
     expect(args).toContain('my-token')
 
@@ -411,7 +411,7 @@ describe('sendViaOpenClaw', () => {
       return {} as ReturnType<typeof mockExecFile>
     })
 
-    const result = await sendViaOpenClaw({
+    const result = await sendViaOpenCode({
       gatewayToken: 'tok',
       message: 'hi',
       attachments: [],

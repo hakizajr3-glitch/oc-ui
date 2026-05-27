@@ -1,11 +1,11 @@
-// Settings types + localStorage helpers for ClawPort
+// Settings types + localStorage helpers for Openode Agent
 
 export interface AgentOverride {
   emoji?: string
   profileImage?: string // base64 data URL
 }
 
-export interface ClawPortSettings {
+export interface OpenodeAgentSettings {
   accentColor: string | null
   portalName: string | null
   portalSubtitle: string | null
@@ -18,10 +18,10 @@ export interface ClawPortSettings {
   liveStreamPosition: { x: number; y: number } | null
 }
 
-const STORAGE_KEY = 'clawport-settings'
+const STORAGE_KEY = 'oc-settings'
 const LEGACY_KEY = 'manor-settings'
 
-export const DEFAULTS: ClawPortSettings = {
+export const DEFAULTS: OpenodeAgentSettings = {
   accentColor: null,
   portalName: null,
   portalSubtitle: null,
@@ -34,7 +34,7 @@ export const DEFAULTS: ClawPortSettings = {
   liveStreamPosition: null,
 }
 
-export function loadSettings(): ClawPortSettings {
+export function loadSettings(): OpenodeAgentSettings {
   if (typeof window === 'undefined') return { ...DEFAULTS }
   try {
     let raw = localStorage.getItem(STORAGE_KEY)
@@ -74,7 +74,7 @@ export function loadSettings(): ClawPortSettings {
   }
 }
 
-export function saveSettings(settings: ClawPortSettings): void {
+export function saveSettings(settings: OpenodeAgentSettings): void {
   if (typeof window === 'undefined') return
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))

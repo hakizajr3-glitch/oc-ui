@@ -32,15 +32,15 @@ export async function getCrons(): Promise<CronJob[]> {
   }
 
   try {
-    const openclawBin = process.env.OPENCLAW_BIN
-    if (!openclawBin) {
+    const opencodeBin = process.env.OPENCODE_BIN
+    if (!opencodeBin) {
       // No binary configured -- return empty list instead of crashing
       return []
     }
 
     let raw: string
     try {
-      raw = execSync(`${openclawBin} cron list --json`, {
+      raw = execSync(`${opencodeBin} cron list --json`, {
         encoding: 'utf-8',
         timeout: 10000,
       })

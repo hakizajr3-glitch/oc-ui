@@ -40,7 +40,7 @@ describe('loadSettings', () => {
   })
 
   it('parses stored settings correctly', () => {
-    store['clawport-settings'] = JSON.stringify({
+    store['oc-settings'] = JSON.stringify({
       accentColor: '#3B82F6',
       portalName: 'HQ',
       portalSubtitle: 'Base',
@@ -58,14 +58,14 @@ describe('loadSettings', () => {
   })
 
   it('returns defaults for invalid JSON', () => {
-    store['clawport-settings'] = 'not-json{{'
+    store['oc-settings'] = 'not-json{{'
     const s = loadSettings()
     expect(s.accentColor).toBeNull()
     expect(s.agentOverrides).toEqual({})
   })
 
   it('handles partial/malformed data gracefully', () => {
-    store['clawport-settings'] = JSON.stringify({
+    store['oc-settings'] = JSON.stringify({
       accentColor: 42,
       portalName: true,
       agentOverrides: 'not-an-object',
@@ -95,7 +95,7 @@ describe('saveSettings', () => {
     }
     saveSettings(settings)
     expect(localStorageMock.setItem).toHaveBeenCalledWith(
-      'clawport-settings',
+      'oc-settings',
       JSON.stringify(settings),
     )
   })

@@ -266,7 +266,7 @@ describe('agent registry loading', () => {
     expect(agents.length).toBe(bundledAgents.length)
   })
 
-  it('loads from workspace override when clawport/agents.json exists', async () => {
+  it('loads from workspace override when opencode/agents.json exists', async () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/test-workspace')
 
     const customAgents = [
@@ -287,11 +287,11 @@ describe('agent registry loading', () => {
     ]
 
     mockExistsSync.mockImplementation((path: string) => {
-      if (path === '/tmp/test-workspace/clawport/agents.json') return true
+      if (path === '/tmp/test-workspace/opencode/agents.json') return true
       return false
     })
     mockReadFileSync.mockImplementation((path: string) => {
-      if (path === '/tmp/test-workspace/clawport/agents.json') {
+      if (path === '/tmp/test-workspace/opencode/agents.json') {
         return JSON.stringify(customAgents)
       }
       throw new Error('ENOENT')
@@ -307,11 +307,11 @@ describe('agent registry loading', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/test-workspace')
 
     mockExistsSync.mockImplementation((path: string) => {
-      if (path === '/tmp/test-workspace/clawport/agents.json') return true
+      if (path === '/tmp/test-workspace/opencode/agents.json') return true
       return false
     })
     mockReadFileSync.mockImplementation((path: string) => {
-      if (path === '/tmp/test-workspace/clawport/agents.json') {
+      if (path === '/tmp/test-workspace/opencode/agents.json') {
         return '{ invalid json !!!'
       }
       throw new Error('ENOENT')
@@ -326,11 +326,11 @@ describe('agent registry loading', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/test-workspace')
 
     mockExistsSync.mockImplementation((path: string) => {
-      if (path === '/tmp/test-workspace/clawport/agents.json') return true
+      if (path === '/tmp/test-workspace/opencode/agents.json') return true
       return false
     })
     mockReadFileSync.mockImplementation((path: string) => {
-      if (path === '/tmp/test-workspace/clawport/agents.json') {
+      if (path === '/tmp/test-workspace/opencode/agents.json') {
         throw new Error('EACCES')
       }
       throw new Error('ENOENT')
@@ -348,13 +348,13 @@ describe('agent registry loading', () => {
     ]
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return true
+      if (p === '/tmp/ws/opencode/agents.json') return true
       if (p === '/tmp/ws/SOUL.md') return true
       if (p === '/tmp/ws/agents') return true
       return false
     })
     mockReadFileSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return JSON.stringify(customAgents)
+      if (p === '/tmp/ws/opencode/agents.json') return JSON.stringify(customAgents)
       throw new Error('ENOENT')
     })
 
@@ -373,7 +373,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return true
       if (p === '/tmp/ws/IDENTITY.md') return true
       if (p === '/tmp/ws/agents') return true
@@ -411,7 +411,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/IDENTITY.md') return false
       if (p === '/tmp/ws/SOUL.md') return true
       if (p === '/tmp/ws/agents') return true
@@ -441,7 +441,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/IDENTITY.md') return false
       if (p === '/tmp/ws/SOUL.md') return true
       if (p === '/tmp/ws/agents') return true
@@ -471,7 +471,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return true
       if (p === '/tmp/ws/IDENTITY.md') return false
       if (p === '/tmp/ws/agents') return true
@@ -517,7 +517,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return false
       if (p === '/tmp/ws/agents') return true
       if (p === '/tmp/ws/agents/seo-team/SOUL.md') return true
@@ -553,7 +553,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return false
       if (p === '/tmp/ws/agents') return true
       if (p === '/tmp/ws/agents/team/SOUL.md') return false // no SOUL.md!
@@ -583,7 +583,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return false
       if (p === '/tmp/ws/agents') return true
       if (p === '/tmp/ws/agents/worker/SOUL.md') return true
@@ -614,7 +614,7 @@ describe('auto-discovery from workspace', () => {
     // IDENTITY.md says "Jarvis" → rootId = 'jarvis'
     // agents/jarvis/ directory also exists → should NOT create a second 'jarvis' entry
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return true
       if (p === '/tmp/ws/IDENTITY.md') return true
       if (p === '/tmp/ws/agents') return true
@@ -660,7 +660,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return false
       if (p === '/tmp/ws/agents') return true
       if (p === '/tmp/ws/agents/my-bot/SOUL.md') return true
@@ -688,7 +688,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return false
       if (p === '/tmp/ws/agents') return true
       if (p === '/tmp/ws/agents/vera/SOUL.md') return true
@@ -725,7 +725,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return false
       if (p === '/tmp/ws/agents') return true
       if (p === '/tmp/ws/agents/outpost/SOUL.md') return true
@@ -780,7 +780,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return true
       if (p === '/tmp/ws/IDENTITY.md') return true
       if (p === '/tmp/ws/agents') return true
@@ -835,7 +835,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return false
       if (p === '/tmp/ws/agents') return true
       if (p === '/tmp/ws/agents/robin/SOUL.md') return true
@@ -873,7 +873,7 @@ describe('auto-discovery from workspace', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return false
       if (p === '/tmp/ws/agents') return true
       if (p === '/tmp/ws/agents/herald/SOUL.md') return true
@@ -981,7 +981,7 @@ describe('getAgents', () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
     mockExistsSync.mockImplementation((p: string) => {
       // Block auto-discovery, allow SOUL file reads for bundled agents
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return false
       if (p === '/tmp/ws/IDENTITY.md') return false
       if (p === '/tmp/ws/agents') return false
@@ -996,7 +996,7 @@ describe('getAgents', () => {
   it('sets soul to null when readFileSync throws', async () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return false
       if (p === '/tmp/ws/IDENTITY.md') return false
       if (p === '/tmp/ws/agents') return false
@@ -1075,28 +1075,28 @@ describe('getAgent', () => {
 })
 
 // ---------------------------------------------------------------------------
-// CLI-based multi-workspace discovery (openclaw agents list --json)
+// CLI-based multi-workspace discovery (opencode agents list --json)
 //
-// Real CLI output format (verified against live `openclaw agents list --json`):
+// Real CLI output format (verified against live `opencode agents list --json`):
 //   [{ id, identityName, identityEmoji, identitySource,
 //      workspace, agentDir, model, bindings, isDefault, routes }]
 //
-// Key insight: OpenClaw "agents" are isolated workspaces, not hierarchical
-// team members. Each has its own workspace path. ClawPort scans each
+// Key insight: OpenCode "agents" are isolated workspaces, not hierarchical
+// team members. Each has its own workspace path. Openode Agent scans each
 // workspace for sub-agent hierarchies via discoverAgents().
 // ---------------------------------------------------------------------------
 
 describe('CLI agent discovery (multi-workspace)', () => {
   /**
    * Primary workspace at /tmp/ws with root Jarvis + echo agent.
-   * OPENCLAW_BIN set so CLI calls are attempted.
+   * OPENCODE_BIN set so CLI calls are attempted.
    */
   function setupPrimaryWorkspace() {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
-    vi.stubEnv('OPENCLAW_BIN', '/usr/local/bin/openclaw')
+    vi.stubEnv('OPENCODE_BIN', '/usr/local/bin/opencode')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return true
       if (p === '/tmp/ws/IDENTITY.md') return true
       if (p === '/tmp/ws/agents') return true
@@ -1133,7 +1133,7 @@ describe('CLI agent discovery (multi-workspace)', () => {
       identityEmoji: e.identityEmoji ?? null,
       identitySource: 'identity',
       workspace: e.workspace ?? '/tmp/ws',
-      agentDir: `/home/.openclaw/agents/${e.id}/agent`,
+      agentDir: `/home/.opencode/agents/${e.id}/agent`,
       model: e.model ?? 'anthropic/claude-sonnet-4-6',
       bindings: 0,
       isDefault: e.isDefault ?? false,
@@ -1172,7 +1172,7 @@ describe('CLI agent discovery (multi-workspace)', () => {
       if (p === '/tmp/ws-work/agents/helper/SOUL.md') return true
       if (p === '/tmp/ws-work/agents/helper/sub-agents') return false
       if (p === '/tmp/ws-work/agents/helper/members') return false
-      if (p === '/tmp/ws-work/clawport/agents.json') return false
+      if (p === '/tmp/ws-work/opencode/agents.json') return false
       return origExists(p)
     })
 
@@ -1215,7 +1215,7 @@ describe('CLI agent discovery (multi-workspace)', () => {
       if (p === '/tmp/ws2/SOUL.md') return true
       if (p === '/tmp/ws2/IDENTITY.md') return false
       if (p === '/tmp/ws2/agents') return false
-      if (p === '/tmp/ws2/clawport/agents.json') return false
+      if (p === '/tmp/ws2/opencode/agents.json') return false
       return origExists(p)
     })
 
@@ -1326,7 +1326,7 @@ describe('CLI agent discovery (multi-workspace)', () => {
     setupPrimaryWorkspace()
 
     mockExecSync.mockImplementation(() => {
-      throw new Error('command not found: openclaw')
+      throw new Error('command not found: opencode')
     })
 
     const agents = await getAgents()
@@ -1361,12 +1361,12 @@ describe('CLI agent discovery (multi-workspace)', () => {
     expect(agents.map(a => a.id)).toContain('jarvis')
   })
 
-  it('does not call CLI when OPENCLAW_BIN is not set', async () => {
+  it('does not call CLI when OPENCODE_BIN is not set', async () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
-    vi.stubEnv('OPENCLAW_BIN', '')
+    vi.stubEnv('OPENCODE_BIN', '')
 
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return true
       if (p === '/tmp/ws/IDENTITY.md') return false
       if (p === '/tmp/ws/agents') return false
@@ -1383,7 +1383,7 @@ describe('CLI agent discovery (multi-workspace)', () => {
 
   it('falls back to bundled when CLI fails and no filesystem agents', async () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
-    vi.stubEnv('OPENCLAW_BIN', '/usr/local/bin/openclaw')
+    vi.stubEnv('OPENCODE_BIN', '/usr/local/bin/opencode')
     mockExistsSync.mockReturnValue(false)
     mockReaddirSync.mockReturnValue([])
     mockExecSync.mockImplementation(() => { throw new Error('timeout') })
@@ -1394,18 +1394,18 @@ describe('CLI agent discovery (multi-workspace)', () => {
 
   it('CLI-only: scans each workspace when primary has no agents', async () => {
     vi.stubEnv('WORKSPACE_PATH', '/tmp/ws')
-    vi.stubEnv('OPENCLAW_BIN', '/usr/local/bin/openclaw')
+    vi.stubEnv('OPENCODE_BIN', '/usr/local/bin/opencode')
 
     // Primary workspace has nothing
     mockExistsSync.mockImplementation((p: string) => {
-      if (p === '/tmp/ws/clawport/agents.json') return false
+      if (p === '/tmp/ws/opencode/agents.json') return false
       if (p === '/tmp/ws/SOUL.md') return false
       if (p === '/tmp/ws/agents') return false
       // Remote workspace
       if (p === '/tmp/remote/SOUL.md') return true
       if (p === '/tmp/remote/IDENTITY.md') return false
       if (p === '/tmp/remote/agents') return false
-      if (p === '/tmp/remote/clawport/agents.json') return false
+      if (p === '/tmp/remote/opencode/agents.json') return false
       return false
     })
 
@@ -1432,7 +1432,7 @@ describe('CLI agent discovery (multi-workspace)', () => {
       if (p === '/tmp/ws-b/SOUL.md') return true
       if (p === '/tmp/ws-b/IDENTITY.md') return false
       if (p === '/tmp/ws-b/agents') return false
-      if (p === '/tmp/ws-b/clawport/agents.json') return false
+      if (p === '/tmp/ws-b/opencode/agents.json') return false
       // Workspace C — empty
       if (p.startsWith('/tmp/ws-c')) return false
       return origExists(p)

@@ -14,7 +14,7 @@ export function TroubleshootingSection() {
     <>
       <Heading>Troubleshooting</Heading>
       <Paragraph>
-        Common issues and their solutions when running ClawPort.
+        Common issues and their solutions when running Openode Agent.
       </Paragraph>
 
       {/* ── npm install permission errors ──────────────────────── */}
@@ -26,7 +26,7 @@ export function TroubleshootingSection() {
         <InlineCode>EEXIST</InlineCode>,{" "}
         <InlineCode>Invalid response body while trying to fetch</InlineCode>, or
         a failed rename in <InlineCode>~/.npm/_cacache</InlineCode> when
-        running <InlineCode>npm install -g clawport-ui</InlineCode>, your npm
+        running <InlineCode>npm install -g oc-ui</InlineCode>, your npm
         cache is corrupted or has broken permissions. This usually happens if{" "}
         <InlineCode>npm install -g</InlineCode> was previously run with{" "}
         <InlineCode>sudo</InlineCode>.
@@ -37,7 +37,7 @@ export function TroubleshootingSection() {
       </Paragraph>
       <CodeBlock title="terminal">
         {`sudo npm cache clean --force
-npm install -g clawport-ui`}
+npm install -g oc-ui`}
       </CodeBlock>
       <Paragraph>
         If that still fails, fix the underlying permissions:
@@ -53,7 +53,7 @@ sudo chown -R $(whoami) /usr/local/lib/node_modules
 sudo chown -R $(whoami) /usr/local/bin
 
 # Retry without sudo
-npm install -g clawport-ui`}
+npm install -g oc-ui`}
       </CodeBlock>
       <Paragraph>
         <strong style={{ color: "var(--text-primary)" }}>
@@ -66,7 +66,7 @@ npm install -g clawport-ui`}
 npm config set prefix '~/.npm-global'
 echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.zshrc
 source ~/.zshrc
-npm install -g clawport-ui`}
+npm install -g oc-ui`}
       </CodeBlock>
       <Callout type="warning">
         Never use <InlineCode>sudo npm install -g</InlineCode> -- it creates
@@ -97,9 +97,9 @@ npm install -g clawport-ui`}
       <SubHeading>405 Method Not Allowed when chatting</SubHeading>
       <Paragraph>
         The gateway's HTTP chat completions endpoint is disabled by default.
-        Enable it in <InlineCode>~/.openclaw/openclaw.json</InlineCode>:
+        Enable it in <InlineCode>~/.opencode/opencode.json</InlineCode>:
       </Paragraph>
-      <CodeBlock title="~/.openclaw/openclaw.json (merge into existing config)">
+      <CodeBlock title="~/.opencode/opencode.json (merge into existing config)">
         {`"gateway": {
   "http": {
     "endpoints": {
@@ -110,23 +110,23 @@ npm install -g clawport-ui`}
       </CodeBlock>
       <Paragraph>
         Restart the gateway after changing the config. You can also re-run{" "}
-        <InlineCode>clawport setup</InlineCode> which will detect and fix this
+        <InlineCode>opencode setup</InlineCode> which will detect and fix this
         automatically.
       </Paragraph>
 
       {/* ── Issue 2 ────────────────────────────────────────────── */}
       <SubHeading>Gateway connection refused / chat not working</SubHeading>
       <Paragraph>
-        The OpenClaw gateway isn't running. Start it:
+        The OpenCode gateway isn't running. Start it:
       </Paragraph>
-      <CodeBlock>{`openclaw gateway run`}</CodeBlock>
+      <CodeBlock>{`opencode gateway run`}</CodeBlock>
       <Paragraph>Verify it's reachable:</Paragraph>
       <CodeBlock>{`curl http://localhost:18789/v1/models`}</CodeBlock>
       <Paragraph>
         You should get a JSON response. If you changed your gateway port, replace{" "}
         <InlineCode>18789</InlineCode> with your custom port. Set{" "}
-        <InlineCode>OPENCLAW_GATEWAY_PORT</InlineCode> in your{" "}
-        <InlineCode>.env.local</InlineCode> so ClawPort connects to the right port.
+        <InlineCode>OPENCODE_GATEWAY_PORT</InlineCode> in your{" "}
+        <InlineCode>.env.local</InlineCode> so Openode Agent connects to the right port.
       </Paragraph>
 
       {/* ── Issue 3 ────────────────────────────────────────────── */}
@@ -137,7 +137,7 @@ npm install -g clawport-ui`}
             <strong style={{ color: "var(--text-primary)" }}>
               Check WORKSPACE_PATH
             </strong>{" "}
-            -- make sure it points to a valid OpenClaw workspace directory.
+            -- make sure it points to a valid OpenCode workspace directory.
           </>,
           <>
             <strong style={{ color: "var(--text-primary)" }}>
@@ -145,7 +145,7 @@ npm install -g clawport-ui`}
             </strong>{" "}
             -- if you placed a custom{" "}
             <InlineCode>agents.json</InlineCode> at{" "}
-            <InlineCode>$WORKSPACE_PATH/clawport/agents.json</InlineCode>, make
+            <InlineCode>$WORKSPACE_PATH/opencode/agents.json</InlineCode>, make
             sure it's valid JSON. A syntax error will cause a silent fallback to
             the bundled registry.
           </>,
@@ -153,7 +153,7 @@ npm install -g clawport-ui`}
             <strong style={{ color: "var(--text-primary)" }}>
               Check the server console
             </strong>{" "}
-            -- ClawPort logs errors to the terminal where{" "}
+            -- Openode Agent logs errors to the terminal where{" "}
             <InlineCode>npm run dev</InlineCode> is running.
           </>,
         ]}
@@ -161,7 +161,7 @@ npm install -g clawport-ui`}
       <Callout type="tip">
         Test your agents.json with:{" "}
         <InlineCode>
-          cat $WORKSPACE_PATH/clawport/agents.json | python3 -m json.tool
+          cat $WORKSPACE_PATH/opencode/agents.json | python3 -m json.tool
         </InlineCode>
       </Callout>
 
@@ -170,10 +170,10 @@ npm install -g clawport-ui`}
       <Paragraph>
         The <InlineCode>soulPath</InlineCode> in your agents.json is relative to{" "}
         <InlineCode>WORKSPACE_PATH</InlineCode>. If your workspace is at{" "}
-        <InlineCode>/Users/you/.openclaw/workspace</InlineCode> and soulPath is{" "}
-        <InlineCode>"agents/vera/SOUL.md"</InlineCode>, ClawPort will look for{" "}
+        <InlineCode>/Users/you/.opencode/workspace</InlineCode> and soulPath is{" "}
+        <InlineCode>"agents/vera/SOUL.md"</InlineCode>, Openode Agent will look for{" "}
         <InlineCode>
-          /Users/you/.openclaw/workspace/agents/vera/SOUL.md
+          /Users/you/.opencode/workspace/agents/vera/SOUL.md
         </InlineCode>
         .
       </Paragraph>
@@ -188,9 +188,9 @@ npm install -g clawport-ui`}
         items={[
           <>
             <strong style={{ color: "var(--text-primary)" }}>
-              OPENCLAW_BIN path is wrong
+              OPENCODE_BIN path is wrong
             </strong>{" "}
-            -- run <InlineCode>which openclaw</InlineCode> and update{" "}
+            -- run <InlineCode>which opencode</InlineCode> and update{" "}
             <InlineCode>.env.local</InlineCode>.
           </>,
           <>
@@ -198,20 +198,20 @@ npm install -g clawport-ui`}
               Gateway token is wrong
             </strong>{" "}
             -- verify with{" "}
-            <InlineCode>openclaw gateway status</InlineCode>.
+            <InlineCode>opencode gateway status</InlineCode>.
           </>,
           <>
             <strong style={{ color: "var(--text-primary)" }}>
               Image too large
             </strong>{" "}
-            -- ClawPort resizes to 1200px max, but extremely large images may
+            -- Openode Agent resizes to 1200px max, but extremely large images may
             still hit limits. Try a smaller image.
           </>,
         ]}
       />
       <Paragraph>
         Check the server console for errors like{" "}
-        <InlineCode>sendViaOpenClaw execFile error:</InlineCode> or{" "}
+        <InlineCode>sendViaOpenCode execFile error:</InlineCode> or{" "}
         <InlineCode>E2BIG</InlineCode>.
       </Paragraph>
 
@@ -223,7 +223,7 @@ npm install -g clawport-ui`}
         won't appear on agent profiles.
       </Paragraph>
       <Paragraph>
-        Audio transcription (speech-to-text) uses Whisper through the OpenClaw
+        Audio transcription (speech-to-text) uses Whisper through the OpenCode
         gateway and does not require a separate key.
       </Paragraph>
 
@@ -244,8 +244,8 @@ npm install -g clawport-ui`}
         items={[
           <>
             Check server console for{" "}
-            <InlineCode>sendViaOpenClaw execFile error:</InlineCode> or{" "}
-            <InlineCode>sendViaOpenClaw: timed out</InlineCode>
+            <InlineCode>sendViaOpenCode execFile error:</InlineCode> or{" "}
+            <InlineCode>sendViaOpenCode: timed out</InlineCode>
           </>,
           <>
             Test CLI directly:
@@ -254,17 +254,17 @@ npm install -g clawport-ui`}
       />
       <CodeBlock title="terminal">
         {`# Test chat.send
-openclaw gateway call chat.send \\
-  --params '{"sessionKey":"agent:main:clawport","idempotencyKey":"test","message":"describe","attachments":[]}' \\
+opencode gateway call chat.send \\
+  --params '{"sessionKey":"agent:main:opencode","idempotencyKey":"test","message":"describe","attachments":[]}' \\
   --token <token> --json
 
 # Check history
-openclaw gateway call chat.history \\
-  --params '{"sessionKey":"agent:main:clawport"}' \\
+opencode gateway call chat.history \\
+  --params '{"sessionKey":"agent:main:opencode"}' \\
   --token <token> --json
 
 # Verify gateway health
-openclaw gateway call health --token <token>`}
+opencode gateway call health --token <token>`}
       </CodeBlock>
 
       <SubHeading>Running Tests</SubHeading>

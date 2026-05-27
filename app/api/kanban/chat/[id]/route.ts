@@ -132,7 +132,7 @@ Help the user with this ticket. Stay in character as ${agent.name}, ${agent.titl
     const errMsg = err instanceof Error ? err.message : 'Unknown error'
     console.error(`Kanban chat API error [agentId=${id}]:`, errMsg)
     return new Response(
-      JSON.stringify({ error: 'Chat failed. Make sure OpenClaw gateway is running.' }),
+      JSON.stringify({ error: 'Chat failed. Make sure OpenCode gateway is running.' }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     )
   }

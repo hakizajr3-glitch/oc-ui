@@ -107,14 +107,14 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
       return
     }
     if (typeof window !== 'undefined') {
-      const localFlag = localStorage.getItem('clawport-onboarded')
+      const localFlag = localStorage.getItem('oc-onboarded')
       // Always verify with server -- workspace may have moved since last session
       fetchOnboarded().then(onboarded => {
         if (onboarded) {
-          if (!localFlag) localStorage.setItem('clawport-onboarded', '1')
+          if (!localFlag) localStorage.setItem('oc-onboarded', '1')
         } else {
           // Server says not onboarded (workspace changed or fresh install)
-          if (localFlag) localStorage.removeItem('clawport-onboarded')
+          if (localFlag) localStorage.removeItem('oc-onboarded')
           setVisible(true)
         }
       }).catch(() => {
@@ -162,7 +162,7 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
         setAgentsStatus('error')
       })
 
-    // Check crons (validates gateway + openclaw binary)
+    // Check crons (validates gateway + opencode binary)
     fetch('/api/crons')
       .then(async r => {
         if (!r.ok) {
@@ -178,9 +178,9 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
       .catch((err: Error) => {
         const msg = err.message || ''
         if (msg.includes('Failed to fetch cron') || msg.includes('JSON') || msg.includes('Unexpected token')) {
-          setCronsError('Cron list failed -- OpenClaw CLI may be printing log output before JSON. Try: OPENCLAW_LOG_LEVEL=error clawport dev')
+          setCronsError('Cron list failed -- OpenCode CLI may be printing log output before JSON. Try: OPENCODE_LOG_LEVEL=error opencode dev')
         } else {
-          setCronsError('Could not reach OpenClaw gateway. Run: openclaw gateway run')
+          setCronsError('Could not reach OpenCode gateway. Run: opencode gateway run')
         }
         setCronsStatus('error')
       })
@@ -203,7 +203,7 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
       setStep(step + 1)
     } else {
       if (!forceOpen) {
-        localStorage.setItem('clawport-onboarded', '1')
+        localStorage.setItem('oc-onboarded', '1')
         syncOnboarded(true)
       }
       setVisible(false)
@@ -295,7 +295,7 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
                 color: 'var(--text-primary)',
                 marginBottom: 'var(--space-2)',
               }}>
-                Welcome to ClawPort
+                Welcome to Openode Agent
               </h2>
               <p style={{
                 fontSize: 'var(--text-body)',
@@ -307,7 +307,7 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
               }}>
                 A visual command centre for your AI agent team.
                 Built to give you direct, real-time access to every agent
-                in your OpenClaw workspace.
+                in your OpenCode workspace.
               </p>
 
               <div style={{
@@ -359,7 +359,7 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
                 color: 'var(--text-quaternary)',
                 marginTop: 'var(--space-4)',
               }}>
-                Built by John Rice with Jarvis (OpenClaw AI)
+                Built by John Rice with Jarvis (OpenCode AI)
               </p>
             </div>
           )}
@@ -381,7 +381,7 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
                 color: 'var(--text-tertiary)',
                 marginBottom: 'var(--space-4)',
               }}>
-                Verifying your OpenClaw connection...
+                Verifying your OpenCode connection...
               </p>
 
               {/* Your Name input */}
@@ -462,7 +462,7 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
                       fontWeight: 'var(--weight-medium)',
                       color: 'var(--text-primary)',
                     }}>
-                      OpenClaw Gateway
+                      OpenCode Gateway
                     </div>
                     {cronsStatus === 'ok' && (
                       <div style={{ fontSize: 'var(--text-caption1)', color: 'var(--text-tertiary)' }}>
@@ -559,7 +559,7 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
                       padding: '1px 4px',
                       borderRadius: 3,
                       color: 'var(--code-text)',
-                    }}>clawport setup</code> in your terminal to auto-detect and configure your environment.
+                    }}>opencode setup</code> in your terminal to auto-detect and configure your environment.
                     You can continue setup and fix this later.
                   </div>
                 </div>
@@ -624,7 +624,7 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
                   <input
                     type="text"
                     className="apple-input"
-                    placeholder="ClawPort"
+                    placeholder="Openode Agent"
                     value={localName}
                     onChange={e => setLocalName(e.target.value)}
                     autoFocus
@@ -705,7 +705,7 @@ export function OnboardingWizard({ forceOpen, onClose }: OnboardingWizardProps) 
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap',
                     }}>
-                      {localName || 'ClawPort'}
+                      {localName || 'Openode Agent'}
                     </div>
                     <div style={{
                       fontSize: 'var(--text-caption2)',

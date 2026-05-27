@@ -1,14 +1,14 @@
-# Contributing to ClawPort
+# Contributing to Openode Agent
 
-Thank you for your interest in contributing to ClawPort. Whether you are fixing a bug, improving documentation, or adding a feature, your help is welcome and appreciated.
+Thank you for your interest in contributing to Openode Agent. Whether you are fixing a bug, improving documentation, or adding a feature, your help is welcome and appreciated.
 
 This guide covers the conventions and process we follow so that contributions stay consistent and easy to review.
 
 ## Scope & Policy
 
-Before opening a PR, please understand what ClawPort is and is not:
+Before opening a PR, please understand what Openode Agent is and is not:
 
-- **ClawPort is a UI layer.** It renders data from OpenClaw. It does not execute agents, manage cron jobs, or handle orchestration. Features that belong in the OpenClaw runtime should be contributed upstream at [openclaw.ai](https://openclaw.ai).
+- **Openode Agent is a UI layer.** It renders data from OpenCode. It does not execute agents, manage cron jobs, or handle orchestration. Features that belong in the OpenCode runtime should be contributed upstream at [opencode.ai](https://opencode.ai).
 - **English-first.** All UI strings, error messages, log labels, and documentation must be in English. We do not accept localization or i18n PRs at this time.
 - **No server-side string changes** without maintainer approval. Agent registry names, AI system prompts, and slash command text are carefully tuned -- changes need discussion first.
 
@@ -20,16 +20,16 @@ To save everyone time, here are PR types we will close without review:
 - **Docs rewrites** -- wholesale restructuring of existing documentation (small fixes and additions are welcome)
 - **Bundled scope creep** -- PRs that mix unrelated changes (e.g., a feature + a refactor + formatting fixes)
 - **Server-side string changes** -- modifying agent names, AI prompts, or slash command text without prior discussion
-- **Features that belong in OpenClaw** -- agent execution, gateway protocol changes, new CLI commands
+- **Features that belong in OpenCode** -- agent execution, gateway protocol changes, new CLI commands
 
-See [docs/OPENCLAW.md](docs/OPENCLAW.md) for a detailed breakdown of what belongs in ClawPort vs OpenClaw.
+See [docs/OPENCODE.md](docs/OPENCODE.md) for a detailed breakdown of what belongs in Openode Agent vs OpenCode.
 
 ## Development Setup
 
 1. Fork and clone the repository:
    ```bash
-   git clone https://github.com/<your-username>/clawport-ui.git
-   cd clawport-ui
+   git clone https://github.com/<your-username>/oc-ui.git
+   cd oc-ui
    ```
 
 2. Install dependencies (Node 22+):
@@ -37,7 +37,7 @@ See [docs/OPENCLAW.md](docs/OPENCLAW.md) for a detailed breakdown of what belong
    npm install
    ```
 
-3. Run the setup script to auto-detect your local OpenClaw installation and generate `.env.local`:
+3. Run the setup script to auto-detect your local OpenCode installation and generate `.env.local`:
    ```bash
    npm run setup
    ```
@@ -49,7 +49,7 @@ See [docs/OPENCLAW.md](docs/OPENCLAW.md) for a detailed breakdown of what belong
 
 ## Code Style
 
-ClawPort follows a small set of conventions that keep the codebase consistent. Please follow these when writing new code:
+Openode Agent follows a small set of conventions that keep the codebase consistent. Please follow these when writing new code:
 
 - **TypeScript strict mode.** No `any` escapes without a comment explaining why.
 - **Tailwind CSS custom properties for theming.** Use `var(--text-primary)`, `var(--bg)`, etc. instead of Tailwind color utility classes like `text-gray-500`. Theme tokens are defined in `app/globals.css`.
@@ -101,7 +101,7 @@ Examples from the project history:
 ```
 Fix agent discovery: SOUL.md-driven scanning
 Add CLI-based agent discovery
-feat: auto-discover agents from OpenClaw workspace
+feat: auto-discover agents from OpenCode workspace
 ```
 
 Keep the subject under 72 characters. If you need to elaborate, leave a blank line after the subject and write a body paragraph.
@@ -140,7 +140,7 @@ If you want to understand the codebase before diving in, these resources will he
 | [docs/API.md](docs/API.md) | REST API reference for all endpoints |
 | [docs/COMPONENTS.md](docs/COMPONENTS.md) | UI component catalog (50+ components) |
 | [docs/THEMING.md](docs/THEMING.md) | Theme system, CSS custom properties, settings API |
-| [docs/OPENCLAW.md](docs/OPENCLAW.md) | OpenClaw integration: gateway, CLI, ACP, scope boundaries |
+| [docs/OPENCODE.md](docs/OPENCODE.md) | OpenCode integration: gateway, CLI, ACP, scope boundaries |
 
 Key conventions to know:
 
@@ -152,7 +152,7 @@ Key conventions to know:
 
 ## Reporting Bugs
 
-Open a [GitHub Issue](https://github.com/JohnRiceML/clawport-ui/issues) with:
+Open a [GitHub Issue](https://github.com/JohnRiceML/oc-ui/issues) with:
 
 - A clear title describing the problem.
 - Steps to reproduce (commands, configuration, browser/OS if relevant).
@@ -161,7 +161,7 @@ Open a [GitHub Issue](https://github.com/JohnRiceML/clawport-ui/issues) with:
 
 ## Feature Requests
 
-Open a [GitHub Issue](https://github.com/JohnRiceML/clawport-ui/issues) and describe:
+Open a [GitHub Issue](https://github.com/JohnRiceML/oc-ui/issues) and describe:
 
 - The problem you are trying to solve (not just the solution you have in mind).
 - Why this matters for your workflow.
@@ -171,4 +171,4 @@ Good feature requests focus on the "why" and leave room for the maintainers and 
 
 ## License
 
-By contributing to ClawPort, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+By contributing to Openode Agent, you agree that your contributions will be licensed under the [MIT License](LICENSE).

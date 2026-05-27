@@ -1,20 +1,20 @@
 {
-  "name": "clawport-ui",
+  "name": "oc-ui",
   "version": "0.8.9",
-  "description": "Open-source dashboard for managing, monitoring, and chatting with your OpenClaw AI agents.",
-  "homepage": "https://clawport.dev",
+  "description": "Open-source dashboard for managing, monitoring, and chatting with your OpenCode AI agents.",
+  "homepage": "https://opencode.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JohnRiceML/clawport-ui.git"
+    "url": "https://github.com/JohnRiceML/oc-ui.git"
   },
   "bugs": {
-    "url": "https://github.com/JohnRiceML/clawport-ui/issues"
+    "url": "https://github.com/JohnRiceML/oc-ui/issues"
   },
   "keywords": [
-    "openclaw",
+    "opencode",
     "ai-agents",
     "dashboard",
-    "clawport",
+    "opencode",
     "agent-management",
     "next.js"
   ],
@@ -25,7 +25,7 @@
   "files": [
     "app/",
     "bin/",
-    "clawport-logo.png",
+    "oc-logo.png",
     "components/",
     "docs/",
     "lib/",
@@ -37,7 +37,7 @@
     ".env.example"
   ],
   "bin": {
-    "clawport": "./bin/clawport.mjs"
+    "opencode": "./bin/opencode.mjs"
   },
   "scripts": {
     "dev": "next dev",

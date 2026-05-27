@@ -303,13 +303,13 @@ describe('loadConversations', () => {
     const data: ConversationStore = {
       vera: makeConversation({ agentId: 'vera' }),
     }
-    localStorage.setItem('clawport-conversations', JSON.stringify(data))
+    localStorage.setItem('oc-conversations', JSON.stringify(data))
     const result = loadConversations()
     expect(result.vera.agentId).toBe('vera')
   })
 
   it('returns empty object when localStorage contains invalid JSON', () => {
-    localStorage.setItem('clawport-conversations', 'not-json!!')
+    localStorage.setItem('oc-conversations', 'not-json!!')
     const result = loadConversations()
     expect(result).toEqual({})
   })
@@ -325,7 +325,7 @@ describe('saveConversations', () => {
       vera: makeConversation({ agentId: 'vera' }),
     }
     saveConversations(data)
-    const raw = localStorage.getItem('clawport-conversations')
+    const raw = localStorage.getItem('oc-conversations')
     expect(raw).toBeTruthy()
     expect(JSON.parse(raw!).vera.agentId).toBe('vera')
   })

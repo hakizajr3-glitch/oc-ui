@@ -281,7 +281,7 @@ export default function SettingsPage() {
               <input
                 type="text"
                 className="apple-input"
-                placeholder="ClawPort"
+                placeholder="Openode Agent"
                 value={nameValue}
                 onChange={(e) => setNameValue(e.target.value)}
                 onBlur={() => setPortalName(nameValue || null)}

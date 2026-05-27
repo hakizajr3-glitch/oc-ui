@@ -282,7 +282,7 @@ describe('setOnboarded', () => {
   it('creates marker file when set to true', () => {
     setOnboarded(true)
     expect(mockMkdirSync).toHaveBeenCalledWith(
-      expect.stringContaining('clawport'),
+      expect.stringContaining('opencode'),
       { recursive: true },
     )
     expect(mockWriteFileSync).toHaveBeenCalledWith(

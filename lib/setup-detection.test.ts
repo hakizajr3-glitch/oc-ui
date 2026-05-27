@@ -3,9 +3,9 @@
  * Tests for setup detection helpers.
  *
  * These simulate the detection logic that runs during `npm run setup`
- * and `clawport doctor`, covering:
+ * and `opencode doctor`, covering:
  *   - Fresh user: nothing installed
- *   - Partial user: OpenClaw installed but not fully configured
+ *   - Partial user: OpenCode installed but not fully configured
  *   - Existing user: everything configured and running
  */
 
@@ -16,9 +16,9 @@ import { join } from 'path'
 // ── Computed paths (using real homedir) ───────────────────────────
 
 const HOME = homedir()
-const OPENCLAW_DIR = join(HOME, '.openclaw')
-const WORKSPACE_PATH = join(OPENCLAW_DIR, 'workspace')
-const CONFIG_PATH = join(OPENCLAW_DIR, 'openclaw.json')
+const OPENCODE_DIR = join(HOME, '.opencode')
+const WORKSPACE_PATH = join(OPENCODE_DIR, 'workspace')
+const CONFIG_PATH = join(OPENCODE_DIR, 'opencode.json')
 
 // ── Hoisted mocks ─────────────────────────────────────────────────
 
@@ -52,7 +52,7 @@ vi.mock('child_process', () => ({
 
 import {
   detectWorkspacePath,
-  detectOpenClawBin,
+  detectOpenCodeBin,
   detectGatewayToken,
   checkHttpEndpointEnabled,
   enableHttpEndpoint,
@@ -69,50 +69,50 @@ describe('detectWorkspacePath', () => {
     mockExistsSync.mockReturnValue(false)
   })
 
-  it('returns null when ~/.openclaw/workspace does not exist', () => {
+  it('returns null when ~/.opencode/workspace does not exist', () => {
     expect(detectWorkspacePath()).toBeNull()
     expect(mockExistsSync).toHaveBeenCalledWith(WORKSPACE_PATH)
   })
 
-  it('returns path when ~/.openclaw/workspace exists', () => {
+  it('returns path when ~/.opencode/workspace exists', () => {
     mockExistsSync.mockImplementation((p: string) => p === WORKSPACE_PATH)
     expect(detectWorkspacePath()).toBe(WORKSPACE_PATH)
   })
 })
 
 // ═══════════════════════════════════════════════════════════════════
-// detectOpenClawBin
+// detectOpenCodeBin
 // ═══════════════════════════════════════════════════════════════════
 
-describe('detectOpenClawBin', () => {
+describe('detectOpenCodeBin', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
 
-  it('returns null when openclaw is not on PATH', () => {
+  it('returns null when opencode is not on PATH', () => {
     mockExecSync.mockImplementation(() => {
       throw new Error('not found')
     })
-    expect(detectOpenClawBin()).toBeNull()
+    expect(detectOpenCodeBin()).toBeNull()
   })
 
-  it('returns binary path when openclaw is found', () => {
-    mockExecSync.mockReturnValue('/usr/local/bin/openclaw\n')
-    expect(detectOpenClawBin()).toBe('/usr/local/bin/openclaw')
+  it('returns binary path when opencode is found', () => {
+    mockExecSync.mockReturnValue('/usr/local/bin/opencode\n')
+    expect(detectOpenCodeBin()).toBe('/usr/local/bin/opencode')
   })
 
   it('trims whitespace from result', () => {
-    mockExecSync.mockReturnValue('  /opt/openclaw/bin/openclaw  \n')
-    expect(detectOpenClawBin()).toBe('/opt/openclaw/bin/openclaw')
+    mockExecSync.mockReturnValue('  /opt/opencode/bin/opencode  \n')
+    expect(detectOpenCodeBin()).toBe('/opt/opencode/bin/opencode')
   })
 
   it('uses "which" on non-Windows platforms', () => {
-    mockExecSync.mockReturnValue('/usr/local/bin/openclaw')
-    detectOpenClawBin()
+    mockExecSync.mockReturnValue('/usr/local/bin/opencode')
+    detectOpenCodeBin()
     // On macOS/Linux, should use "which"
     if (process.platform !== 'win32') {
       expect(mockExecSync).toHaveBeenCalledWith(
-        'which openclaw',
+        'which opencode',
         expect.objectContaining({ encoding: 'utf-8' })
       )
     }
@@ -129,11 +129,11 @@ describe('detectGatewayToken', () => {
     mockExistsSync.mockReturnValue(false)
   })
 
-  it('returns null when openclaw.json does not exist', () => {
+  it('returns null when opencode.json does not exist', () => {
     expect(detectGatewayToken()).toBeNull()
   })
 
-  it('returns token from openclaw.json', () => {
+  it('returns token from opencode.json', () => {
     mockExistsSync.mockImplementation((p: string) => p === CONFIG_PATH)
     mockReadFileSync.mockReturnValue(JSON.stringify({
       gateway: {
@@ -168,7 +168,7 @@ describe('detectGatewayToken', () => {
     expect(detectGatewayToken()).toBeNull()
   })
 
-  it('returns null when openclaw.json is malformed', () => {
+  it('returns null when opencode.json is malformed', () => {
     mockExistsSync.mockImplementation((p: string) => p === CONFIG_PATH)
     mockReadFileSync.mockReturnValue('not json')
 
@@ -195,7 +195,7 @@ describe('checkHttpEndpointEnabled', () => {
     mockExistsSync.mockReturnValue(false)
   })
 
-  it('returns null when openclaw.json does not exist', () => {
+  it('returns null when opencode.json does not exist', () => {
     expect(checkHttpEndpointEnabled()).toBeNull()
   })
 
@@ -267,7 +267,7 @@ describe('enableHttpEndpoint', () => {
     mockExistsSync.mockReturnValue(false)
   })
 
-  it('returns false when openclaw.json does not exist', () => {
+  it('returns false when opencode.json does not exist', () => {
     expect(enableHttpEndpoint()).toBe(false)
   })
 
@@ -351,7 +351,7 @@ describe('detectAll', () => {
   it('returns all nulls for a completely fresh system', () => {
     const result = detectAll()
     expect(result.workspacePath).toBeNull()
-    expect(result.openclawBin).toBeNull()
+    expect(result.opencodeBin).toBeNull()
     expect(result.gatewayToken).toBeNull()
     expect(result.httpEndpointEnabled).toBeNull()
   })
@@ -362,7 +362,7 @@ describe('detectAll', () => {
       if (p === CONFIG_PATH) return true
       return false
     })
-    mockExecSync.mockReturnValue('/usr/local/bin/openclaw')
+    mockExecSync.mockReturnValue('/usr/local/bin/opencode')
     mockReadFileSync.mockReturnValue(JSON.stringify({
       gateway: {
         auth: { token: 'oc_tok_test123' },
@@ -376,7 +376,7 @@ describe('detectAll', () => {
 
     const result = detectAll()
     expect(result.workspacePath).toBe(WORKSPACE_PATH)
-    expect(result.openclawBin).toBe('/usr/local/bin/openclaw')
+    expect(result.opencodeBin).toBe('/usr/local/bin/opencode')
     expect(result.gatewayToken).toBe('oc_tok_test123')
     expect(result.httpEndpointEnabled).toBe(true)
   })
@@ -395,7 +395,7 @@ describe('detectAll', () => {
 
     const result = detectAll()
     expect(result.workspacePath).toBe(WORKSPACE_PATH)
-    expect(result.openclawBin).toBeNull()
+    expect(result.opencodeBin).toBeNull()
     expect(result.gatewayToken).toBe('oc_tok_partial')
     expect(result.httpEndpointEnabled).toBe(false) // endpoint key missing
   })
@@ -405,11 +405,11 @@ describe('detectAll', () => {
       if (p === WORKSPACE_PATH) return true
       return false
     })
-    mockExecSync.mockReturnValue('/usr/local/bin/openclaw')
+    mockExecSync.mockReturnValue('/usr/local/bin/opencode')
 
     const result = detectAll()
     expect(result.workspacePath).toBe(WORKSPACE_PATH)
-    expect(result.openclawBin).toBe('/usr/local/bin/openclaw')
+    expect(result.opencodeBin).toBe('/usr/local/bin/opencode')
     expect(result.gatewayToken).toBeNull()
     expect(result.httpEndpointEnabled).toBeNull()
   })

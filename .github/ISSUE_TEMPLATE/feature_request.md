@@ -16,13 +16,13 @@ assignees: ''
 
 ## Scope
 
-<!-- Is this a ClawPort UI change, or does it require changes to OpenClaw itself? -->
+<!-- Is this a Openode Agent UI change, or does it require changes to OpenCode itself? -->
 
-- [ ] This is a **ClawPort UI** feature (dashboard, visualization, settings, etc.)
-- [ ] This requires **OpenClaw** changes (agent runtime, gateway protocol, CLI commands)
+- [ ] This is a **Openode Agent UI** feature (dashboard, visualization, settings, etc.)
+- [ ] This requires **OpenCode** changes (agent runtime, gateway protocol, CLI commands)
 - [ ] I'm not sure
 
-> If this requires OpenClaw changes, please open the issue at [OpenClaw](https://openclaw.ai) instead. ClawPort is the UI layer -- it reads data from OpenClaw but does not control agent execution or orchestration.
+> If this requires OpenCode changes, please open the issue at [OpenCode](https://opencode.ai) instead. Openode Agent is the UI layer -- it reads data from OpenCode but does not control agent execution or orchestration.
 
 ## Alternatives considered
 

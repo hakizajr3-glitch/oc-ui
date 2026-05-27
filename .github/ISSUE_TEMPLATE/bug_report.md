@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug in ClawPort
+about: Report a bug in Openode Agent
 title: ''
 labels: bug
 assignees: ''
@@ -26,8 +26,8 @@ assignees: ''
 
 ## Environment
 
-- **ClawPort version:** <!-- e.g., 0.1.0 or commit hash -->
-- **OpenClaw version:** <!-- run `openclaw --version` -->
+- **Openode Agent version:** <!-- e.g., 0.1.0 or commit hash -->
+- **OpenCode version:** <!-- run `opencode --version` -->
 - **Node version:** <!-- run `node --version` -->
 - **OS:** <!-- e.g., macOS 15.3, Ubuntu 24.04, Windows 11 -->
 - **Browser:** <!-- e.g., Chrome 130, Safari 18 (if UI issue) -->

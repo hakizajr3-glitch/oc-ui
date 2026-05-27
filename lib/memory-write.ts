@@ -61,7 +61,7 @@ export function snapshotFile(absPath: string, workspacePath: string): void {
       timeout: 5000,
       stdio: ['pipe', 'pipe', 'pipe'],
     })
-    execSync(`git commit -m "clawport: snapshot before edit" --allow-empty`, {
+    execSync(`git commit -m "oc: snapshot before edit" --allow-empty`, {
       cwd: workspacePath,
       timeout: 5000,
       stdio: ['pipe', 'pipe', 'pipe'],
@@ -149,7 +149,7 @@ export function writeMemoryFile(
   const normalized = normalizeContent(content)
 
   // 8. Atomic write: temp file + rename
-  const tmpPath = absPath + '.clawport-tmp'
+  const tmpPath = absPath + '.oc-tmp'
   writeFileSync(tmpPath, normalized, 'utf-8')
   renameSync(tmpPath, absPath)
 

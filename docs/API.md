@@ -1,4 +1,4 @@
-# ClawPort -- API Reference
+# Openode Agent -- API Reference
 
 All API routes are Next.js App Router route handlers under `app/api/`.
 The base URL during development is `http://localhost:3000`.
@@ -7,10 +7,10 @@ The base URL during development is `http://localhost:3000`.
 
 | Dependency | Required By | Notes |
 |---|---|---|
-| OpenClaw gateway (`localhost:18789`) | `/api/chat/[id]`, `/api/tts`, `/api/transcribe`, `/api/kanban/chat/[id]` | Must be running for any AI-powered route |
-| `WORKSPACE_PATH` env var | `/api/agents`, `/api/memory`, `/api/cron-runs`, `/api/kanban/chat-history/[ticketId]` | Filesystem path to `.openclaw/workspace` |
-| `OPENCLAW_BIN` env var | `/api/crons`, `/api/chat/[id]` (vision path) | Path to the `openclaw` CLI binary |
-| `OPENCLAW_GATEWAY_TOKEN` env var | All gateway-dependent routes | Auth token for the OpenClaw gateway |
+| OpenCode gateway (`localhost:18789`) | `/api/chat/[id]`, `/api/tts`, `/api/transcribe`, `/api/kanban/chat/[id]` | Must be running for any AI-powered route |
+| `WORKSPACE_PATH` env var | `/api/agents`, `/api/memory`, `/api/cron-runs`, `/api/kanban/chat-history/[ticketId]` | Filesystem path to `.opencode/workspace` |
+| `OPENCODE_BIN` env var | `/api/crons`, `/api/chat/[id]` (vision path) | Path to the `opencode` CLI binary |
+| `OPENCODE_GATEWAY_TOKEN` env var | All gateway-dependent routes | Auth token for the OpenCode gateway |
 
 ## Error Format
 
@@ -30,7 +30,7 @@ Returned with the appropriate HTTP status code and `Content-Type: application/js
 
 Returns the full list of registered agents, each with their SOUL.md content loaded from the filesystem.
 
-**Data source:** JSON registry file (bundled `lib/agents.json` or user override at `$WORKSPACE_PATH/clawport/agents.json`) + SOUL.md files from the workspace filesystem.
+**Data source:** JSON registry file (bundled `lib/agents.json` or user override at `$WORKSPACE_PATH/opencode/agents.json`) + SOUL.md files from the workspace filesystem.
 
 #### Request
 
@@ -81,7 +81,7 @@ const agents = await res.json()
 
 Send a chat message to an agent and receive a streaming response. This route has **two pipelines** depending on whether the latest user message contains images.
 
-**Requires:** OpenClaw gateway running at `localhost:18789`.
+**Requires:** OpenCode gateway running at `localhost:18789`.
 
 #### Path Parameters
 
@@ -132,13 +132,13 @@ data: [DONE]
 
 #### Pipeline 2: Vision (send + poll)
 
-Used when the latest user message **does** contain `image_url` content parts and `OPENCLAW_GATEWAY_TOKEN` is set.
+Used when the latest user message **does** contain `image_url` content parts and `OPENCODE_GATEWAY_TOKEN` is set.
 
 The gateway's `/v1/chat/completions` endpoint strips image content, so vision messages go through the CLI agent pipeline instead:
 
 1. Images are extracted and converted to `{ mimeType, content (base64) }` attachments.
-2. `openclaw gateway call chat.send` is invoked via `execFile` to send the message asynchronously.
-3. The route polls `openclaw gateway call chat.history` every 2 seconds (up to 60s timeout) until the assistant's response appears.
+2. `opencode gateway call chat.send` is invoked via `execFile` to send the message asynchronously.
+3. The route polls `opencode gateway call chat.history` every 2 seconds (up to 60s timeout) until the assistant's response appears.
 4. The complete response is returned as a single SSE frame followed by `[DONE]`.
 
 **Response:** Same SSE format as Pipeline 1, but the entire response arrives in a single `data:` frame rather than streamed token-by-token.
@@ -150,7 +150,7 @@ The gateway's `/v1/chat/completions` endpoint strips image content, so vision me
 | 200 | `text/event-stream` | SSE stream (both pipelines) |
 | 400 | `application/json` | `{ "error": string }` -- invalid JSON or failed message validation |
 | 404 | `application/json` | `{ "error": "Agent not found" }` |
-| 500 | `application/json` | `{ "error": "Chat failed. Make sure OpenClaw gateway is running." }` |
+| 500 | `application/json` | `{ "error": "Chat failed. Make sure OpenCode gateway is running." }` |
 
 #### Example
 
@@ -200,9 +200,9 @@ const res = await fetch('/api/chat/vera', {
 
 ### GET `/api/crons`
 
-Returns all cron jobs registered with OpenClaw, enriched with schedule descriptions, agent ownership, and delivery config.
+Returns all cron jobs registered with OpenCode, enriched with schedule descriptions, agent ownership, and delivery config.
 
-**Data source:** Runs `openclaw cron list --json` via the CLI (`OPENCLAW_BIN` required).
+**Data source:** Runs `opencode cron list --json` via the CLI (`OPENCODE_BIN` required).
 
 #### Request
 
@@ -347,9 +347,9 @@ const files = await res.json()
 
 ### POST `/api/tts`
 
-Converts text to speech audio using the OpenClaw gateway's TTS endpoint (OpenAI-compatible `audio.speech` API).
+Converts text to speech audio using the OpenCode gateway's TTS endpoint (OpenAI-compatible `audio.speech` API).
 
-**Requires:** OpenClaw gateway running at `localhost:18789`.
+**Requires:** OpenCode gateway running at `localhost:18789`.
 
 #### Request Body
 
@@ -364,7 +364,7 @@ Converts text to speech audio using the OpenClaw gateway's TTS endpoint (OpenAI-
 |---|---|---|
 | 200 | `audio/mpeg` | Raw MP3 audio bytes |
 | 400 | `application/json` | `{ "error": "Missing or invalid \"text\" field" }` |
-| 500 | `application/json` | `{ "error": "TTS failed. Make sure OpenClaw gateway is running." }` |
+| 500 | `application/json` | `{ "error": "TTS failed. Make sure OpenCode gateway is running." }` |
 
 The `Content-Length` header is set on successful responses.
 
@@ -391,9 +391,9 @@ const audioUrl = URL.createObjectURL(audioBlob)
 
 ### POST `/api/transcribe`
 
-Transcribes audio to text using the OpenClaw gateway's Whisper endpoint (OpenAI-compatible `audio.transcriptions` API).
+Transcribes audio to text using the OpenCode gateway's Whisper endpoint (OpenAI-compatible `audio.transcriptions` API).
 
-**Requires:** OpenClaw gateway running at `localhost:18789`.
+**Requires:** OpenCode gateway running at `localhost:18789`.
 
 #### Request Body
 
@@ -409,7 +409,7 @@ Multipart form data (`multipart/form-data`).
 |---|---|---|
 | 200 | `application/json` | `{ "text": string }` |
 | 400 | `application/json` | `{ "error": "Expected multipart form data" }` or `{ "error": "Missing audio file" }` |
-| 500 | `application/json` | `{ "error": "Transcription failed. Check OpenClaw gateway." }` |
+| 500 | `application/json` | `{ "error": "Transcription failed. Check OpenCode gateway." }` |
 
 #### Example
 
@@ -433,7 +433,7 @@ const { text } = await res.json()
 
 Send a chat message to an agent in the context of a kanban ticket. Similar to the main chat route but includes ticket context in the system prompt. Text-only (no vision pipeline).
 
-**Requires:** OpenClaw gateway running at `localhost:18789`.
+**Requires:** OpenCode gateway running at `localhost:18789`.
 
 #### Path Parameters
 
@@ -473,7 +473,7 @@ Send a chat message to an agent in the context of a kanban ticket. Similar to th
 | 200 | `text/event-stream` | SSE stream (same format as `/api/chat/[id]`) |
 | 400 | `application/json` | `{ "error": string }` -- invalid JSON or messages not an array |
 | 404 | `application/json` | `{ "error": "Agent not found" }` |
-| 500 | `application/json` | `{ "error": "Chat failed. Make sure OpenClaw gateway is running." }` |
+| 500 | `application/json` | `{ "error": "Chat failed. Make sure OpenCode gateway is running." }` |
 
 SSE format is identical to the main chat route's text pipeline:
 
@@ -598,7 +598,7 @@ await fetch('/api/kanban/chat-history/ticket-abc-123', {
 |---|---|---|---|---|
 | GET | `/api/agents` | No | Filesystem (JSON + SOUL.md) | `application/json` |
 | POST | `/api/chat/[id]` | Yes | Gateway (streaming) or CLI (vision) | `text/event-stream` |
-| GET | `/api/crons` | No | CLI (`openclaw cron list`) | `application/json` |
+| GET | `/api/crons` | No | CLI (`opencode cron list`) | `application/json` |
 | GET | `/api/cron-runs` | No | Filesystem (JSONL) | `application/json` |
 | GET | `/api/memory` | No | Filesystem (Markdown/JSON) | `application/json` |
 | POST | `/api/tts` | Yes | Gateway (`audio.speech`) | `audio/mpeg` |

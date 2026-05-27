@@ -171,7 +171,7 @@ export default function ActivityPage() {
           <div className="flex items-center" style={{ gap: 'var(--space-3)' }}>
             {/* Open Live Stream */}
             <button
-              onClick={() => window.dispatchEvent(new CustomEvent('clawport:open-stream-widget'))}
+              onClick={() => window.dispatchEvent(new CustomEvent('oc:open-stream-widget'))}
               className="focus-ring flex items-center"
               style={{
                 padding: '6px 14px',

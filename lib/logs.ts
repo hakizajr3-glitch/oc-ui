@@ -83,9 +83,9 @@ function buildConfigSummary(obj: Record<string, unknown>): string {
   const event = typeof obj.event === 'string' ? obj.event : 'config change'
   const result = typeof obj.result === 'string' ? obj.result : ''
   const argv = Array.isArray(obj.argv) ? obj.argv : []
-  // Extract the openclaw command from argv
+  // Extract the opencode command from argv
   const cmd = argv.filter((a): a is string => typeof a === 'string')
-    .find(a => !a.includes('/') && !a.startsWith('-') && a !== 'node' && a !== 'openclaw')
+    .find(a => !a.includes('/') && !a.startsWith('-') && a !== 'node' && a !== 'opencode')
   const parts = [event]
   if (cmd) parts.push(`via \`${argv.slice(argv.indexOf(cmd)).join(' ')}\``)
   if (result) parts.push(`(${result})`)

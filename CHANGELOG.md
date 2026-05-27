@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to [clawport-ui](https://www.npmjs.com/package/clawport-ui) will be documented in this file.
+All notable changes to [oc-ui](https://www.npmjs.com/package/oc-ui) will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `vector-search-disabled` health check -- flags when OpenClaw vector search is not enabled, with advisor guidance on setup and indexing.
+- `vector-search-disabled` health check -- flags when OpenCode vector search is not enabled, with advisor guidance on setup and indexing.
 
 ## [0.8.1] - 2026-03-10
 
@@ -31,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Configurable gateway port (auto-detected from OpenClaw config).
+- Configurable gateway port (auto-detected from OpenCode config).
 - Agent Optimizer redesign with streamlined UI.
 - Markdown code blocks in chat now render with syntax highlighting.
 
@@ -51,7 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Workspace path detection now checks current OpenClaw layout (`~/.openclaw/agents/main/workspace`) before falling back to legacy (`~/.openclaw/workspace`). (#3)
+- Workspace path detection now checks current OpenCode layout (`~/.opencode/agents/main/workspace`) before falling back to legacy (`~/.opencode/workspace`). (#3)
 - Cross-origin dev access: added `allowedDevOrigins: ["*"]` to `next.config.mjs` for Tailscale/LAN usage. (#4)
 
 ### Changed
@@ -74,7 +74,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- ClawPort logo (optimized 256x256 PNG) on sidebar, mobile sidebar, npm page, and GitHub README.
+- Openode Agent logo (optimized 256x256 PNG) on sidebar, mobile sidebar, npm page, and GitHub README.
 
 ### Changed
 
@@ -88,7 +88,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Global install env fallback: `clawport setup` writes to `~/.config/clawport-ui/.env.local` when package directory is not writable. CLI loads from both locations. (PR #6)
+- Global install env fallback: `opencode setup` writes to `~/.config/oc-ui/.env.local` when package directory is not writable. CLI loads from both locations. (PR #6)
 
 ## [0.6.0] - 2026-03-06
 
@@ -127,7 +127,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Added clawport.dev link to README header.
+- Added opencode.dev link to README header.
 
 ## [0.5.2] - 2026-03-04
 
@@ -139,13 +139,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Rewrote CLI discovery to use real `openclaw agents list` output format.
+- Rewrote CLI discovery to use real `opencode agents list` output format.
 
 ## [0.5.0] - 2026-03-02
 
 ### Added
 
-- CLI-based agent discovery via `openclaw agents list`.
+- CLI-based agent discovery via `opencode agents list`.
 - Dagre-powered org map with team-column layout.
 
 ### Fixed
@@ -183,13 +183,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Detect and auto-enable gateway HTTP endpoint during setup.
-- Rewrote agent auto-discovery to handle all OpenClaw heading formats.
+- Rewrote agent auto-discovery to handle all OpenCode heading formats.
 
 ## [0.4.2] - 2026-02-24
 
 ### Added
 
-- Auto-discover agents from OpenClaw workspace.
+- Auto-discover agents from OpenCode workspace.
 - Kanban board hardening.
 
 ### Changed
@@ -209,15 +209,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- CLI entry point (`bin/clawport.mjs`) with `clawport dev`, `clawport setup`, `clawport start`, `clawport status`, and `clawport help` commands.
-- Published `clawport-ui` to npm with default lobster emoji.
+- CLI entry point (`bin/opencode.mjs`) with `opencode dev`, `opencode setup`, `opencode start`, `opencode status`, and `opencode help` commands.
+- Published `oc-ui` to npm with default lobster emoji.
 - MIT LICENSE file and repository URLs for open-source readiness.
 - Lucide icons on all action buttons with dynamic accent contrast.
 - Onboarding wizard (5-step first-run setup: name, theme, accent, mic, overview).
 
 ### Changed
 
-- Rebranded from Agent Claw / Manor UI to ClawPort throughout the codebase.
+- Rebranded from Agent Claw / Manor UI to Openode Agent throughout the codebase.
 - Renamed ManorMap component and stripped voice IDs.
 
 ## [0.1.3] - 2026-02-17
@@ -236,14 +236,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `sendViaOpenClaw` uses send-then-poll pattern for `chat.send`.
+- `sendViaOpenCode` uses send-then-poll pattern for `chat.send`.
 - Image pipeline: resize client-side, use CLI `execFile`, check only latest message.
 
 ## [0.1.2] - 2026-02-14
 
 ### Added
 
-- Route image messages through OpenClaw `chat.send` pipeline.
+- Route image messages through OpenCode `chat.send` pipeline.
 - TDD coverage for multimodal, validation, and audio-recorder modules.
 - Multimodal chat with vision and file support, plus TTS listen button.
 - Voice messages, file attachments, and enhanced media input.
@@ -265,8 +265,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Removed hardcoded OpenClaw gateway token.
-- Chat via OpenClaw gateway using `claude-sonnet-4-6` (no separate API key required).
+- Removed hardcoded OpenCode gateway token.
+- Chat via OpenCode gateway using `claude-sonnet-4-6` (no separate API key required).
 
 ### Changed
 
@@ -283,29 +283,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Memory browser.
 - Next.js 16 App Router with Turbopack.
 
-[0.8.2]: https://github.com/JohnRiceML/clawport-ui/compare/v0.8.1...v0.8.2
-[0.8.1]: https://github.com/JohnRiceML/clawport-ui/compare/v0.8.0...v0.8.1
-[0.8.0]: https://github.com/JohnRiceML/clawport-ui/compare/v0.7.0...v0.8.0
-[0.7.0]: https://github.com/JohnRiceML/clawport-ui/compare/v0.6.4...v0.7.0
-[0.6.4]: https://github.com/JohnRiceML/clawport-ui/compare/v0.6.3...v0.6.4
-[0.6.3]: https://github.com/JohnRiceML/clawport-ui/compare/v0.6.2...v0.6.3
-[0.6.2]: https://github.com/JohnRiceML/clawport-ui/compare/v0.6.1...v0.6.2
-[0.6.1]: https://github.com/JohnRiceML/clawport-ui/compare/v0.6.0...v0.6.1
-[0.6.0]: https://github.com/JohnRiceML/clawport-ui/compare/v0.5.5...v0.6.0
-[0.5.5]: https://github.com/JohnRiceML/clawport-ui/compare/v0.5.4...v0.5.5
-[0.5.4]: https://github.com/JohnRiceML/clawport-ui/compare/v0.5.3...v0.5.4
-[0.5.3]: https://github.com/JohnRiceML/clawport-ui/compare/v0.5.2...v0.5.3
-[0.5.2]: https://github.com/JohnRiceML/clawport-ui/compare/v0.5.1...v0.5.2
-[0.5.1]: https://github.com/JohnRiceML/clawport-ui/compare/v0.5.0...v0.5.1
-[0.5.0]: https://github.com/JohnRiceML/clawport-ui/compare/v0.4.6...v0.5.0
-[0.4.6]: https://github.com/JohnRiceML/clawport-ui/compare/v0.4.5...v0.4.6
-[0.4.5]: https://github.com/JohnRiceML/clawport-ui/compare/v0.4.4...v0.4.5
-[0.4.4]: https://github.com/JohnRiceML/clawport-ui/compare/v0.4.3...v0.4.4
-[0.4.3]: https://github.com/JohnRiceML/clawport-ui/compare/v0.4.2...v0.4.3
-[0.4.2]: https://github.com/JohnRiceML/clawport-ui/compare/v0.4.1...v0.4.2
-[0.4.1]: https://github.com/JohnRiceML/clawport-ui/compare/v0.2.0...v0.4.1
-[0.2.0]: https://github.com/JohnRiceML/clawport-ui/compare/v0.1.3...v0.2.0
-[0.1.3]: https://github.com/JohnRiceML/clawport-ui/compare/v0.1.2...v0.1.3
-[0.1.2]: https://github.com/JohnRiceML/clawport-ui/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/JohnRiceML/clawport-ui/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/JohnRiceML/clawport-ui/releases/tag/v0.1.0
+[0.8.2]: https://github.com/JohnRiceML/oc-ui/compare/v0.8.1...v0.8.2
+[0.8.1]: https://github.com/JohnRiceML/oc-ui/compare/v0.8.0...v0.8.1
+[0.8.0]: https://github.com/JohnRiceML/oc-ui/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/JohnRiceML/oc-ui/compare/v0.6.4...v0.7.0
+[0.6.4]: https://github.com/JohnRiceML/oc-ui/compare/v0.6.3...v0.6.4
+[0.6.3]: https://github.com/JohnRiceML/oc-ui/compare/v0.6.2...v0.6.3
+[0.6.2]: https://github.com/JohnRiceML/oc-ui/compare/v0.6.1...v0.6.2
+[0.6.1]: https://github.com/JohnRiceML/oc-ui/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/JohnRiceML/oc-ui/compare/v0.5.5...v0.6.0
+[0.5.5]: https://github.com/JohnRiceML/oc-ui/compare/v0.5.4...v0.5.5
+[0.5.4]: https://github.com/JohnRiceML/oc-ui/compare/v0.5.3...v0.5.4
+[0.5.3]: https://github.com/JohnRiceML/oc-ui/compare/v0.5.2...v0.5.3
+[0.5.2]: https://github.com/JohnRiceML/oc-ui/compare/v0.5.1...v0.5.2
+[0.5.1]: https://github.com/JohnRiceML/oc-ui/compare/v0.5.0...v0.5.1
+[0.5.0]: https://github.com/JohnRiceML/oc-ui/compare/v0.4.6...v0.5.0
+[0.4.6]: https://github.com/JohnRiceML/oc-ui/compare/v0.4.5...v0.4.6
+[0.4.5]: https://github.com/JohnRiceML/oc-ui/compare/v0.4.4...v0.4.5
+[0.4.4]: https://github.com/JohnRiceML/oc-ui/compare/v0.4.3...v0.4.4
+[0.4.3]: https://github.com/JohnRiceML/oc-ui/compare/v0.4.2...v0.4.3
+[0.4.2]: https://github.com/JohnRiceML/oc-ui/compare/v0.4.1...v0.4.2
+[0.4.1]: https://github.com/JohnRiceML/oc-ui/compare/v0.2.0...v0.4.1
+[0.2.0]: https://github.com/JohnRiceML/oc-ui/compare/v0.1.3...v0.2.0
+[0.1.3]: https://github.com/JohnRiceML/oc-ui/compare/v0.1.2...v0.1.3
+[0.1.2]: https://github.com/JohnRiceML/oc-ui/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/JohnRiceML/oc-ui/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/JohnRiceML/oc-ui/releases/tag/v0.1.0

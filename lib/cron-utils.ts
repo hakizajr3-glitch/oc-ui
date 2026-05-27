@@ -20,7 +20,7 @@ function formatTimeWithMinute(hour: number, minute: number): string {
 
 /**
  * Extract a cron expression string and optional timezone from the raw schedule
- * value returned by OpenClaw CLI. Handles:
+ * value returned by OpenCode CLI. Handles:
  * - string: "0 8 * * *"
  * - object: { kind: "cron", expr: "0 8 * * *", tz: "America/Chicago" }
  * - object: { expression: "0 8 * * *", timezone: "America/Chicago" }

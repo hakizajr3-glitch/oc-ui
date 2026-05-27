@@ -27,9 +27,9 @@ function getConversationsDir(): string {
   return path.resolve(requireEnv('WORKSPACE_PATH'), '..', 'conversations')
 }
 
-/** Derive the clawport config directory from WORKSPACE_PATH */
+/** Derive the opencode config directory from WORKSPACE_PATH */
 function getClawportDir(): string {
-  return path.resolve(requireEnv('WORKSPACE_PATH'), '..', 'clawport')
+  return path.resolve(requireEnv('WORKSPACE_PATH'), '..', 'opencode')
 }
 
 /**

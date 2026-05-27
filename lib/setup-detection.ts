@@ -1,13 +1,13 @@
 /**
  * Setup detection helpers — extracted from scripts/setup.mjs for testability.
  *
- * These functions detect the user's OpenClaw installation state:
+ * These functions detect the user's OpenCode installation state:
  *   - Workspace directory location
- *   - Gateway auth token from openclaw.json
+ *   - Gateway auth token from opencode.json
  *   - HTTP endpoint configuration
- *   - OpenClaw binary on PATH
+ *   - OpenCode binary on PATH
  *
- * Used by: npm run setup, clawport setup, clawport doctor
+ * Used by: npm run setup, opencode setup, opencode doctor
  */
 
 import { existsSync, readFileSync, writeFileSync, readdirSync } from 'fs'
@@ -21,17 +21,17 @@ import { execSync } from 'child_process'
  * Detect the default workspace path.
  *
  * Checks in order:
- *   1. ~/.openclaw/openclaw.json agents.defaults.workspace (canonical)
- *   2. ~/.openclaw/agents/main/workspace  (current agent-scoped layout)
- *   3. ~/.openclaw/workspace-main         (multi-agent layout, main agent)
- *   4. ~/.openclaw/workspace-*            (multi-agent layout, any agent)
- *   5. ~/.openclaw/workspace              (legacy single-workspace layout)
+ *   1. ~/.opencode/opencode.json agents.defaults.workspace (canonical)
+ *   2. ~/.opencode/agents/main/workspace  (current agent-scoped layout)
+ *   3. ~/.opencode/workspace-main         (multi-agent layout, main agent)
+ *   4. ~/.opencode/workspace-*            (multi-agent layout, any agent)
+ *   5. ~/.opencode/workspace              (legacy single-workspace layout)
  */
 export function detectWorkspacePath(): string | null {
-  const base = join(homedir(), '.openclaw')
+  const base = join(homedir(), '.opencode')
 
-  // 1. Read from openclaw.json (canonical source)
-  const configPath = join(base, 'openclaw.json')
+  // 1. Read from opencode.json (canonical source)
+  const configPath = join(base, 'opencode.json')
   if (existsSync(configPath)) {
     try {
       const config = JSON.parse(readFileSync(configPath, 'utf-8'))
@@ -60,7 +60,7 @@ export function detectWorkspacePath(): string | null {
       return join(base, workspaceDirs[0] as string)
     }
   } catch {
-    // ~/.openclaw doesn't exist or isn't readable
+    // ~/.opencode doesn't exist or isn't readable
   }
 
   // 4. Legacy single-workspace layout
@@ -72,11 +72,11 @@ export function detectWorkspacePath(): string | null {
 
 // ── Binary ────────────────────────────────────────────────────────
 
-/** Find the openclaw binary on PATH. */
-export function detectOpenClawBin(): string | null {
+/** Find the opencode binary on PATH. */
+export function detectOpenCodeBin(): string | null {
   const cmd = process.platform === 'win32' ? 'where' : 'which'
   try {
-    return execSync(`${cmd} openclaw`, {
+    return execSync(`${cmd} opencode`, {
       encoding: 'utf-8',
       stdio: ['pipe', 'pipe', 'pipe'],
     }).trim()
@@ -87,9 +87,9 @@ export function detectOpenClawBin(): string | null {
 
 // ── Gateway Token ─────────────────────────────────────────────────
 
-/** Read the gateway auth token from ~/.openclaw/openclaw.json. */
+/** Read the gateway auth token from ~/.opencode/opencode.json. */
 export function detectGatewayToken(): string | null {
-  const configPath = join(homedir(), '.openclaw', 'openclaw.json')
+  const configPath = join(homedir(), '.opencode', 'opencode.json')
   if (!existsSync(configPath)) return null
   try {
     const config = JSON.parse(readFileSync(configPath, 'utf-8'))
@@ -102,9 +102,9 @@ export function detectGatewayToken(): string | null {
 
 // ── Gateway Port ──────────────────────────────────────────────────
 
-/** Read the gateway HTTP port from ~/.openclaw/openclaw.json. Returns null if not set or default. */
+/** Read the gateway HTTP port from ~/.opencode/opencode.json. Returns null if not set or default. */
 export function detectGatewayPort(): number | null {
-  const configPath = join(homedir(), '.openclaw', 'openclaw.json')
+  const configPath = join(homedir(), '.opencode', 'opencode.json')
   if (!existsSync(configPath)) return null
   try {
     const config = JSON.parse(readFileSync(configPath, 'utf-8'))
@@ -117,9 +117,9 @@ export function detectGatewayPort(): number | null {
 
 // ── HTTP Endpoint ─────────────────────────────────────────────────
 
-/** Check if the HTTP chat completions endpoint is enabled in openclaw.json. */
+/** Check if the HTTP chat completions endpoint is enabled in opencode.json. */
 export function checkHttpEndpointEnabled(): boolean | null {
-  const configPath = join(homedir(), '.openclaw', 'openclaw.json')
+  const configPath = join(homedir(), '.opencode', 'opencode.json')
   if (!existsSync(configPath)) return null
   try {
     const config = JSON.parse(readFileSync(configPath, 'utf-8'))
@@ -129,9 +129,9 @@ export function checkHttpEndpointEnabled(): boolean | null {
   }
 }
 
-/** Enable the HTTP chat completions endpoint in openclaw.json. */
+/** Enable the HTTP chat completions endpoint in opencode.json. */
 export function enableHttpEndpoint(): boolean {
-  const configPath = join(homedir(), '.openclaw', 'openclaw.json')
+  const configPath = join(homedir(), '.opencode', 'opencode.json')
   if (!existsSync(configPath)) return false
   try {
     const config = JSON.parse(readFileSync(configPath, 'utf-8'))
@@ -151,7 +151,7 @@ export function enableHttpEndpoint(): boolean {
 
 export interface DetectionResult {
   workspacePath: string | null
-  openclawBin: string | null
+  opencodeBin: string | null
   gatewayToken: string | null
   gatewayPort: number | null
   httpEndpointEnabled: boolean | null
@@ -161,7 +161,7 @@ export interface DetectionResult {
 export function detectAll(): DetectionResult {
   return {
     workspacePath: detectWorkspacePath(),
-    openclawBin: detectOpenClawBin(),
+    opencodeBin: detectOpenCodeBin(),
     gatewayToken: detectGatewayToken(),
     gatewayPort: detectGatewayPort(),
     httpEndpointEnabled: checkHttpEndpointEnabled(),

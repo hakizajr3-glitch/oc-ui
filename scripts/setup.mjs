@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-// ClawPort -- Auto-detect environment and write .env.local
+// Openode Agent -- Auto-detect environment and write .env.local
 // Usage: npm run setup
 
 import { execSync } from 'node:child_process'
@@ -43,19 +43,13 @@ function exec(cmd) {
 // ---------------------------------------------------------------------------
 
 function detectWorkspacePath() {
-  const base = join(homedir(), '.openclaw')
-
-  // 1. Read from openclaw.json (canonical source)
-  const configPath = join(base, 'openclaw.json')
-  if (existsSync(configPath)) {
-    try {
-      const config = JSON.parse(readFileSync(configPath, 'utf-8'))
-      const ws = config?.agents?.defaults?.workspace
-      if (typeof ws === 'string' && existsSync(ws)) return ws
-    } catch {
-      // Invalid JSON, fall through
-    }
+  // 1. Read workspace from opencode.json (canonical source, checks ~/.openclaw then ~/.opencode)
+  const config = readConfig('opencode.json')
+  if (config) {
+    const ws = config?.agents?.defaults?.workspace
+    if (typeof ws === 'string' && existsSync(ws)) return ws
   }
+  const base = join(homedir(), '.opencode')
 
   // 2. Current agent-scoped layout
   const agentPath = join(base, 'agents', 'main', 'workspace')
@@ -66,54 +60,60 @@ function detectWorkspacePath() {
   if (existsSync(multiMain)) return multiMain
 
   // 3. Multi-agent layout: first workspace-<agentId> found
-  try {
-    const entries = readdirSync(base)
-    const workspaceDirs = entries
-      .filter((e) => typeof e === 'string' && e.startsWith('workspace-'))
-      .sort()
-    if (workspaceDirs.length > 0) return join(base, workspaceDirs[0])
-  } catch {
-    // ~/.openclaw doesn't exist
+  for (const dir of [base, join(homedir(), '.openclaw')]) {
+    try {
+      const entries = readdirSync(dir)
+      const workspaceDirs = entries
+        .filter((e) => typeof e === 'string' && e.startsWith('workspace-'))
+        .sort()
+      if (workspaceDirs.length > 0) return join(dir, workspaceDirs[0])
+    } catch {}
   }
 
-  // 4. Legacy single-workspace layout
-  const legacyPath = join(base, 'workspace')
-  if (existsSync(legacyPath)) return legacyPath
+  // 4. Legacy single-workspace layout (check both runtimes)
+  for (const dir of [base, join(homedir(), '.openclaw')]) {
+    const legacyPath = join(dir, 'workspace')
+    if (existsSync(legacyPath)) return legacyPath
+  }
 
   return null
 }
 
-function detectOpenClawBin() {
+function detectOpenCodeBin() {
   const cmd = process.platform === 'win32' ? 'where' : 'which'
-  return exec(`${cmd} openclaw`)
+  const opencodePath = exec(`${cmd} opencode`)
+  if (opencodePath) return opencodePath
+  // Also check openclaw binary
+  const openclawPath = exec(`${cmd} openclaw`)
+  return openclawPath || null
+}
+
+function readConfig(name) {
+  for (const dir of ['.openclaw', '.opencode']) {
+    const configPath = join(homedir(), dir, 'opencode.json')
+    try {
+      if (existsSync(configPath)) return JSON.parse(readFileSync(configPath, 'utf-8'))
+    } catch {}
+  }
+  return null
 }
 
 function detectGatewayToken() {
-  const configPath = join(homedir(), '.openclaw', 'openclaw.json')
-  if (!existsSync(configPath)) return null
-  try {
-    const config = JSON.parse(readFileSync(configPath, 'utf-8'))
-    const token = config?.gateway?.auth?.token
-    return typeof token === 'string' ? token : null
-  } catch {
-    return null
-  }
+  const config = readConfig('opencode.json')
+  if (!config) return null
+  const token = config?.gateway?.auth?.token
+  return typeof token === 'string' ? token : null
 }
 
 function detectGatewayPort() {
-  const configPath = join(homedir(), '.openclaw', 'openclaw.json')
-  if (!existsSync(configPath)) return null
-  try {
-    const config = JSON.parse(readFileSync(configPath, 'utf-8'))
-    const port = config?.gateway?.http?.port
-    return typeof port === 'number' ? port : null
-  } catch {
-    return null
-  }
+  const config = readConfig('opencode.json')
+  if (!config) return null
+  const port = config?.gateway?.http?.port
+  return typeof port === 'number' ? port : null
 }
 
 function checkHttpEndpointEnabled() {
-  const configPath = join(homedir(), '.openclaw', 'openclaw.json')
+  const configPath = join(homedir(), '.opencode', 'opencode.json')
   if (!existsSync(configPath)) return null // can't check
   try {
     const config = JSON.parse(readFileSync(configPath, 'utf-8'))
@@ -124,7 +124,7 @@ function checkHttpEndpointEnabled() {
 }
 
 function enableHttpEndpoint() {
-  const configPath = join(homedir(), '.openclaw', 'openclaw.json')
+  const configPath = join(homedir(), '.opencode', 'opencode.json')
   if (!existsSync(configPath)) return false
   try {
     const config = JSON.parse(readFileSync(configPath, 'utf-8'))
@@ -157,32 +157,32 @@ async function checkGatewayRunning(port = 18789) {
 
 async function main() {
   console.log()
-  console.log(bold('  ClawPort Setup'))
-  console.log(dim('  Auto-detecting your OpenClaw configuration...\n'))
+  console.log(bold('  Openode Agent Setup'))
+  console.log(dim('  Auto-detecting your OpenCode configuration...\n'))
 
   // Detect all values
   const detectedPort = detectGatewayPort()
   const detected = {
     WORKSPACE_PATH: detectWorkspacePath(),
-    OPENCLAW_BIN: detectOpenClawBin(),
-    OPENCLAW_GATEWAY_TOKEN: detectGatewayToken(),
-    OPENCLAW_GATEWAY_PORT: detectedPort,
+    OPENCODE_BIN: detectOpenCodeBin(),
+    OPENCODE_GATEWAY_TOKEN: detectGatewayToken(),
+    OPENCODE_GATEWAY_PORT: detectedPort,
   }
 
-  const port = detected.OPENCLAW_GATEWAY_PORT || 18789
+  const port = detected.OPENCODE_GATEWAY_PORT || 18789
   const gatewayUp = await checkGatewayRunning(port)
 
   // Report findings
   const entries = [
     ['WORKSPACE_PATH', detected.WORKSPACE_PATH],
-    ['OPENCLAW_BIN', detected.OPENCLAW_BIN],
-    ['OPENCLAW_GATEWAY_TOKEN', detected.OPENCLAW_GATEWAY_TOKEN],
+    ['OPENCODE_BIN', detected.OPENCODE_BIN],
+    ['OPENCODE_GATEWAY_TOKEN', detected.OPENCODE_GATEWAY_TOKEN],
   ]
 
   let allFound = true
   for (const [name, value] of entries) {
     if (value) {
-      const display = name === 'OPENCLAW_GATEWAY_TOKEN'
+      const display = name === 'OPENCODE_GATEWAY_TOKEN'
         ? value.slice(0, 8) + '...' + value.slice(-4)
         : value
       console.log(`  ${green('+')} ${bold(name)}`)
@@ -196,10 +196,10 @@ async function main() {
 
   // Port detection
   if (detectedPort && detectedPort !== 18789) {
-    console.log(`  ${green('+')} ${bold('OPENCLAW_GATEWAY_PORT')}`)
+    console.log(`  ${green('+')} ${bold('OPENCODE_GATEWAY_PORT')}`)
     console.log(`    ${dim(String(detectedPort))} ${dim('(custom)')}`)
   } else if (detectedPort) {
-    console.log(`  ${green('+')} ${bold('OPENCLAW_GATEWAY_PORT')}`)
+    console.log(`  ${green('+')} ${bold('OPENCODE_GATEWAY_PORT')}`)
     console.log(`    ${dim('18789 (default)')}`)
   }
 
@@ -209,7 +209,7 @@ async function main() {
     console.log(`  ${green('+')} Gateway running at ${dim(`localhost:${port}`)}`)
   } else {
     console.log(`  ${yellow('!')} Gateway not responding at localhost:${port}`)
-    console.log(`    ${dim('Start it with: openclaw gateway run')}`)
+    console.log(`    ${dim('Start it with: opencode gateway run')}`)
   }
 
   // Check HTTP chat completions endpoint
@@ -218,14 +218,14 @@ async function main() {
     console.log(`  ${green('+')} HTTP chat completions endpoint ${dim('enabled')}`)
   } else if (httpEnabled === false) {
     console.log(`  ${yellow('!')} HTTP chat completions endpoint is ${bold('disabled')}`)
-    console.log(`    ${dim('ClawPort needs this to chat with agents.')}`)
-    const enable = await ask(`  ${yellow('?')} Enable it in openclaw.json? (Y/n) `)
+    console.log(`    ${dim('Openode Agent needs this to chat with agents.')}`)
+    const enable = await ask(`  ${yellow('?')} Enable it in opencode.json? (Y/n) `)
     if (enable.toLowerCase() !== 'n') {
       if (enableHttpEndpoint()) {
         console.log(`  ${green('+')} Enabled! ${dim('Restart the gateway for this to take effect.')}`)
       } else {
-        console.log(`  ${red('x')} Could not update openclaw.json. Enable it manually:`)
-        console.log(`    ${dim('Set gateway.http.endpoints.chatCompletions.enabled = true in ~/.openclaw/openclaw.json')}`)
+        console.log(`  ${red('x')} Could not update opencode.json. Enable it manually:`)
+        console.log(`    ${dim('Set gateway.http.endpoints.chatCompletions.enabled = true in ~/.opencode/opencode.json')}`)
       }
     }
   }
@@ -247,41 +247,41 @@ async function main() {
     }
   }
 
-  if (!final.OPENCLAW_BIN) {
-    const answer = await ask(`  ${yellow('?')} Enter path to openclaw binary: `)
+  if (!final.OPENCODE_BIN) {
+    const answer = await ask(`  ${yellow('?')} Enter path to opencode binary: `)
     if (answer) {
-      final.OPENCLAW_BIN = answer
+      final.OPENCODE_BIN = answer
     } else {
-      console.log(`\n  ${red('Aborted.')} OPENCLAW_BIN is required.`)
+      console.log(`\n  ${red('Aborted.')} OPENCODE_BIN is required.`)
       process.exit(1)
     }
   }
 
-  if (!final.OPENCLAW_GATEWAY_TOKEN) {
-    console.log(`    ${dim('Find your token in ~/.openclaw/openclaw.json under gateway.auth.token')}`)
+  if (!final.OPENCODE_GATEWAY_TOKEN) {
+    console.log(`    ${dim('Find your token in ~/.opencode/opencode.json under gateway.auth.token')}`)
     const answer = await ask(`  ${yellow('?')} Enter your gateway token: `)
     if (answer) {
-      final.OPENCLAW_GATEWAY_TOKEN = answer
+      final.OPENCODE_GATEWAY_TOKEN = answer
     } else {
-      console.log(`\n  ${red('Aborted.')} OPENCLAW_GATEWAY_TOKEN is required.`)
+      console.log(`\n  ${red('Aborted.')} OPENCODE_GATEWAY_TOKEN is required.`)
       process.exit(1)
     }
   }
 
   // Gateway port — auto-detected or prompt
-  if (!final.OPENCLAW_GATEWAY_PORT) {
+  if (!final.OPENCODE_GATEWAY_PORT) {
     const portAnswer = await ask(`  ${yellow('?')} Gateway port ${dim('(Enter for default 18789)')}: `)
     if (portAnswer && portAnswer !== '18789') {
-      final.OPENCLAW_GATEWAY_PORT = parseInt(portAnswer, 10)
+      final.OPENCODE_GATEWAY_PORT = parseInt(portAnswer, 10)
     }
   }
 
-  // Support --cwd flag for CLI usage (clawport setup writes .env.local into the package dir)
+  // Support --cwd flag for CLI usage (opencode setup writes .env.local into the package dir)
   const cwdFlag = process.argv.find((a) => a.startsWith('--cwd='))
   let targetDir = cwdFlag ? cwdFlag.split('=')[1] : process.cwd()
 
-  // When installed globally (e.g. /usr/lib/node_modules/clawport-ui), targetDir may not be writable.
-  // Use ~/.config/clawport-ui/.env.local in that case so setup works without sudo.
+  // When installed globally (e.g. /usr/lib/node_modules/oc-ui), targetDir may not be writable.
+  // Use ~/.config/oc-ui/.env.local in that case so setup works without sudo.
   function canWriteToDir(dir) {
     try {
       accessSync(dir, constants.W_OK)
@@ -292,7 +292,7 @@ async function main() {
   }
 
   if (!canWriteToDir(targetDir)) {
-    const userConfigDir = join(homedir(), '.config', 'clawport-ui')
+    const userConfigDir = join(homedir(), '.config', 'oc-ui')
     if (!existsSync(userConfigDir)) {
       mkdirSync(userConfigDir, { recursive: true })
     }
@@ -315,10 +315,10 @@ async function main() {
   console.log()
   console.log(dim('  Will write .env.local with:'))
   console.log(`    WORKSPACE_PATH=${dim(final.WORKSPACE_PATH)}`)
-  console.log(`    OPENCLAW_BIN=${dim(final.OPENCLAW_BIN)}`)
-  console.log(`    OPENCLAW_GATEWAY_TOKEN=${dim(final.OPENCLAW_GATEWAY_TOKEN.slice(0, 8) + '...')}`)
-  if (final.OPENCLAW_GATEWAY_PORT && final.OPENCLAW_GATEWAY_PORT !== 18789) {
-    console.log(`    OPENCLAW_GATEWAY_PORT=${dim(String(final.OPENCLAW_GATEWAY_PORT))}`)
+  console.log(`    OPENCODE_BIN=${dim(final.OPENCODE_BIN)}`)
+  console.log(`    OPENCODE_GATEWAY_TOKEN=${dim(final.OPENCODE_GATEWAY_TOKEN.slice(0, 8) + '...')}`)
+  if (final.OPENCODE_GATEWAY_PORT && final.OPENCODE_GATEWAY_PORT !== 18789) {
+    console.log(`    OPENCODE_GATEWAY_PORT=${dim(String(final.OPENCODE_GATEWAY_PORT))}`)
   }
   console.log()
 
@@ -330,20 +330,20 @@ async function main() {
 
   // Write
   const lines = [
-    '# ClawPort -- generated by npm run setup',
+    '# Openode Agent -- generated by npm run setup',
     `# Created: ${new Date().toISOString()}`,
     '',
     '# Required',
     `WORKSPACE_PATH=${final.WORKSPACE_PATH}`,
-    `OPENCLAW_BIN=${final.OPENCLAW_BIN}`,
-    `OPENCLAW_GATEWAY_TOKEN=${final.OPENCLAW_GATEWAY_TOKEN}`,
+    `OPENCODE_BIN=${final.OPENCODE_BIN}`,
+    `OPENCODE_GATEWAY_TOKEN=${final.OPENCODE_GATEWAY_TOKEN}`,
     '',
   ]
 
   // Only write port if non-default
-  if (final.OPENCLAW_GATEWAY_PORT && final.OPENCLAW_GATEWAY_PORT !== 18789) {
+  if (final.OPENCODE_GATEWAY_PORT && final.OPENCODE_GATEWAY_PORT !== 18789) {
     lines.push('# Gateway port (default: 18789)')
-    lines.push(`OPENCLAW_GATEWAY_PORT=${final.OPENCLAW_GATEWAY_PORT}`)
+    lines.push(`OPENCODE_GATEWAY_PORT=${final.OPENCODE_GATEWAY_PORT}`)
     lines.push('')
   }
 
@@ -358,11 +358,11 @@ async function main() {
   console.log()
   console.log(`  ${green('Done!')} .env.local written${targetDir !== (cwdFlag ? cwdFlag.split('=')[1] : process.cwd()) ? ` to ${dim(targetDir)}` : ''}.`)
   console.log()
-  const startCmd = cwdFlag ? 'clawport dev' : 'npm run dev'
+  const startCmd = cwdFlag ? 'opencode dev' : 'npm run dev'
   console.log(`  Next steps:`)
   if (!gatewayUp) {
-    console.log(`    1. Start the gateway:  ${dim('openclaw gateway run')}`)
-    console.log(`    2. Start ClawPort:     ${dim(startCmd)}`)
+    console.log(`    1. Start the gateway:  ${dim('opencode gateway run')}`)
+    console.log(`    2. Start Openode Agent:     ${dim(startCmd)}`)
   } else {
     console.log(`    ${dim(startCmd)}`)
   }

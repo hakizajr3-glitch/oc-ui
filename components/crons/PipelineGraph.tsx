@@ -182,7 +182,7 @@ function PipelinesEmptyState({ onSetupClick }: { onSetupClick?: () => void }) {
           display: "inline-block",
         }}
       >
-        $WORKSPACE_PATH/clawport/pipelines.json
+        $WORKSPACE_PATH/opencode/pipelines.json
       </div>
       <pre
         style={{

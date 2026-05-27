@@ -14,10 +14,10 @@ export function CronSystemSection() {
     <>
       <Heading>Cron System</Heading>
       <Paragraph>
-        ClawPort provides a full cron monitoring dashboard with three views:
+        Openode Agent provides a full cron monitoring dashboard with three views:
         overview (health donut, attention cards, error banners), weekly schedule
         (7-day calendar grid), and pipeline graph (React Flow dependency
-        visualization). Data is fetched from the OpenClaw CLI and auto-refreshes
+        visualization). Data is fetched from the OpenCode CLI and auto-refreshes
         every 60 seconds.
       </Paragraph>
 
@@ -144,7 +144,7 @@ export function CronSystemSection() {
       <SubHeading>Agent Ownership</SubHeading>
       <Paragraph>
         Cron jobs are matched to agents by job name prefix. When the API fetches
-        crons via <InlineCode>openclaw cron list --json</InlineCode>, it
+        crons via <InlineCode>opencode cron list --json</InlineCode>, it
         enriches each job with an <InlineCode>agentId</InlineCode> field by
         checking whether the job name starts with an agent's id. This enables
         the UI to show agent avatars next to cron entries and filter crons by

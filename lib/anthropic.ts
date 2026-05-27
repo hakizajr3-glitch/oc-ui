@@ -1,5 +1,5 @@
 /**
- * OpenClaw gateway integration for vision (image) messages.
+ * OpenCode gateway integration for vision (image) messages.
  *
  * The gateway's /v1/chat/completions endpoint strips image_url content parts.
  * Images work through the agent pipeline (chat.send), which is the same path
@@ -11,7 +11,7 @@
 import { execFile } from 'child_process'
 import type { ApiMessage, ContentPart } from './validation'
 
-export interface OpenClawAttachment {
+export interface OpenCodeAttachment {
   mimeType: string
   content: string // base64
 }
@@ -27,11 +27,11 @@ export function hasImageContent(messages: ApiMessage[]): boolean {
 }
 
 /**
- * Extract all image attachments from messages in OpenClaw's format:
+ * Extract all image attachments from messages in OpenCode's format:
  * { mimeType: "image/png", content: "<base64>" }
  */
-export function extractImageAttachments(messages: ApiMessage[]): OpenClawAttachment[] {
-  const attachments: OpenClawAttachment[] = []
+export function extractImageAttachments(messages: ApiMessage[]): OpenCodeAttachment[] {
+  const attachments: OpenCodeAttachment[] = []
 
   for (const msg of messages) {
     if (typeof msg.content === 'string') continue
@@ -79,7 +79,7 @@ export function buildTextPrompt(systemPrompt: string, messages: ApiMessage[]): s
 }
 
 /**
- * Run openclaw CLI and return stdout, or null on error.
+ * Run opencode CLI and return stdout, or null on error.
  */
 export function execCli(
   bin: string,
@@ -100,26 +100,26 @@ export function execCli(
 }
 
 /**
- * Send a vision message through the OpenClaw gateway via CLI.
+ * Send a vision message through the OpenCode gateway via CLI.
  *
  * Two-step process:
- * 1. `openclaw gateway call chat.send` — fires the message (returns immediately)
- * 2. Poll `openclaw gateway call chat.history` — wait for the assistant response
+ * 1. `opencode gateway call chat.send` — fires the message (returns immediately)
+ * 2. Poll `opencode gateway call chat.history` — wait for the assistant response
  *
  * Images must be resized client-side to fit within the OS argument size limit.
  *
  * Returns the assistant's response text, or null on failure.
  */
-export async function sendViaOpenClaw(opts: {
+export async function sendViaOpenCode(opts: {
   gatewayToken: string
   message: string
-  attachments: OpenClawAttachment[]
+  attachments: OpenCodeAttachment[]
   sessionKey?: string
   timeoutMs?: number
 }): Promise<string | null> {
-  const openclawBin = process.env.OPENCLAW_BIN || 'openclaw'
-  const sessionKey = opts.sessionKey || 'agent:main:clawport'
-  const idempotencyKey = `clawport-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+  const opencodeBin = process.env.OPENCODE_BIN || 'opencode'
+  const sessionKey = opts.sessionKey || 'agent:main:opencode'
+  const idempotencyKey = `oc-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
   const timeoutMs = opts.timeoutMs || 60000
   const token = opts.gatewayToken
 
@@ -134,7 +134,7 @@ export async function sendViaOpenClaw(opts: {
     attachments: opts.attachments,
   })
 
-  const sendResult = await execCli(openclawBin, [
+  const sendResult = await execCli(opencodeBin, [
     'gateway', 'call', 'chat.send',
     '--params', sendParams,
     '--token', token,
@@ -149,11 +149,11 @@ export async function sendViaOpenClaw(opts: {
   try {
     const sendData = JSON.parse(sendResult)
     if (sendData.status !== 'started' && !sendData.runId) {
-      console.error('sendViaOpenClaw: unexpected send response:', sendResult)
+      console.error('sendViaOpenCode: unexpected send response:', sendResult)
       return null
     }
   } catch {
-    console.error('sendViaOpenClaw: failed to parse send response:', sendResult)
+    console.error('sendViaOpenCode: failed to parse send response:', sendResult)
     return null
   }
 
@@ -165,7 +165,7 @@ export async function sendViaOpenClaw(opts: {
   while (Date.now() < deadline) {
     await new Promise(r => setTimeout(r, pollIntervalMs))
 
-    const historyResult = await execCli(openclawBin, [
+    const historyResult = await execCli(opencodeBin, [
       'gateway', 'call', 'chat.history',
       '--params', historyParams,
       '--token', token,
@@ -198,7 +198,7 @@ export async function sendViaOpenClaw(opts: {
     }
   }
 
-  console.error('sendViaOpenClaw: timed out waiting for response')
+  console.error('sendViaOpenCode: timed out waiting for response')
   return null
 }
 

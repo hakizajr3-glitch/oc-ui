@@ -1,9 +1,9 @@
-# ClawPort -- Developer Guide
+# Openode Agent -- Developer Guide
 
 ## Quick Reference
 
 ```bash
-npm run setup        # Auto-detect OpenClaw config, write .env.local
+npm run setup        # Auto-detect OpenCode config, write .env.local
 npm run dev          # Start dev server (Turbopack, port 3000)
 npm test             # Run all 781 tests via Vitest (32 suites)
 npx tsc --noEmit     # Type-check (expect 0 errors)
@@ -12,22 +12,22 @@ npx next build       # Production build
 
 ### CLI (global install)
 
-> The npm package is `clawport-ui`. The CLI command is `clawport`. The separate `clawport` npm package is unrelated.
+> The npm package is `oc-ui`. The CLI command is `opencode`. The separate `opencode` npm package is unrelated.
 
 ```bash
-npm install -g clawport-ui
-clawport setup       # Auto-detect config, write .env.local into package dir
-clawport dev         # Start dev server
-clawport start       # Build + start production server
-clawport status      # Check gateway reachability + env config
-clawport help        # Show usage
+npm install -g oc-ui
+opencode setup       # Auto-detect config, write .env.local into package dir
+opencode dev         # Start dev server
+opencode start       # Build + start production server
+opencode status      # Check gateway reachability + env config
+opencode help        # Show usage
 ```
 
-The CLI resolves its own package root via `import.meta.url`, so all commands work regardless of the user's current working directory. Entry point: `bin/clawport.mjs`.
+The CLI resolves its own package root via `import.meta.url`, so all commands work regardless of the user's current working directory. Entry point: `bin/opencode.mjs`.
 
 ## Project Overview
 
-ClawPort is a Next.js 16 dashboard for managing OpenClaw AI agents. It provides an org chart (Org Map), direct agent chat with multimodal support, cron monitoring, a cost dashboard, an activity console with live log streaming, and memory browsing. All AI calls route through the OpenClaw gateway -- no separate API keys needed.
+Openode Agent is a Next.js 16 dashboard for managing OpenCode AI agents. It provides an org chart (Org Map), direct agent chat with multimodal support, cron monitoring, a cost dashboard, an activity console with live log streaming, and memory browsing. All AI calls route through the OpenCode gateway -- no separate API keys needed.
 
 ## Tech Stack
 
@@ -35,23 +35,23 @@ ClawPort is a Next.js 16 dashboard for managing OpenClaw AI agents. It provides 
 - React 19.2.3, TypeScript 5
 - Tailwind CSS 4 with CSS custom properties for theming
 - Vitest 4 with jsdom environment
-- OpenAI SDK (routed to Claude via OpenClaw gateway at localhost:18789)
+- OpenAI SDK (routed to Claude via OpenCode gateway at localhost:18789)
 - React Flow (@xyflow/react) for org chart
 
 ## Environment Variables
 
 ```env
-WORKSPACE_PATH       # Required -- path to .openclaw workspace (auto-detected)
-OPENCLAW_BIN         # Required -- path to openclaw binary
-OPENCLAW_GATEWAY_TOKEN  # Required -- gateway auth token
+WORKSPACE_PATH       # Required -- path to .opencode workspace (auto-detected)
+OPENCODE_BIN         # Required -- path to opencode binary
+OPENCODE_GATEWAY_TOKEN  # Required -- gateway auth token
 ELEVENLABS_API_KEY   # Optional -- voice indicators
 ```
 
-Run `npm run setup` to auto-detect all required values from your local OpenClaw installation.
+Run `npm run setup` to auto-detect all required values from your local OpenCode installation.
 
-**Workspace detection order:** `~/.openclaw/agents/main/workspace` (current layout) → `~/.openclaw/workspace` (legacy). Falls back to manual prompt if neither exists.
+**Workspace detection order:** `~/.opencode/agents/main/workspace` (current layout) → `~/.opencode/workspace` (legacy). Falls back to manual prompt if neither exists.
 
-**Global install:** When installed via `npm install -g clawport-ui`, `.env.local` may not be writable in the package directory. Setup falls back to `~/.config/clawport-ui/.env.local` (XDG-compliant). The CLI (`bin/clawport.mjs`) checks both locations when loading env vars.
+**Global install:** When installed via `npm install -g oc-ui`, `.env.local` may not be writable in the package directory. Setup falls back to `~/.config/oc-ui/.env.local` (XDG-compliant). The CLI (`bin/opencode.mjs`) checks both locations when loading env vars.
 
 ### Dev Server
 
@@ -63,22 +63,22 @@ Run `npm run setup` to auto-detect all required values from your local OpenClaw 
 
 ```
 loadRegistry() checks:
-  1. $WORKSPACE_PATH/clawport/agents.json  (user override)
+  1. $WORKSPACE_PATH/opencode/agents.json  (user override)
   2. Auto-discovered from $WORKSPACE_PATH   (agents/ directory scan)
   3. Bundled lib/agents.json               (default example)
 ```
 
 `lib/agents-registry.ts` exports `loadRegistry()`. `lib/agents.ts` calls it to build the full agent list (merging in SOUL.md content from the workspace).
 
-**Auto-discovery** scans `$WORKSPACE_PATH/agents/` for subdirectories containing a `SOUL.md` file. Each becomes an agent entry with sensible defaults (color from rotating palette, name from SOUL.md heading or directory slug). If `$WORKSPACE_PATH/SOUL.md` exists, it becomes the root orchestrator. This means any OpenClaw workspace works out of the box -- no `agents.json` needed.
+**Auto-discovery** scans `$WORKSPACE_PATH/agents/` for subdirectories containing a `SOUL.md` file. Each becomes an agent entry with sensible defaults (color from rotating palette, name from SOUL.md heading or directory slug). If `$WORKSPACE_PATH/SOUL.md` exists, it becomes the root orchestrator. This means any OpenCode workspace works out of the box -- no `agents.json` needed.
 
-Users can still drop a `clawport/agents.json` into their workspace for full control over names, colors, hierarchy, and tools.
+Users can still drop a `opencode/agents.json` into their workspace for full control over names, colors, hierarchy, and tools.
 
 ### operatorName Flow
 
 ```
 OnboardingWizard / Settings page
-  -> ClawPortSettings.operatorName (localStorage)
+  -> OpenodeAgentSettings.operatorName (localStorage)
   -> settings-provider.tsx (React context)
   -> NavLinks.tsx (dynamic initials + display name)
   -> ConversationView.tsx (sends operatorName in POST body)
@@ -103,8 +103,8 @@ Client resizes image to 1200px max (Canvas API)
   -> base64 data URL in message
   -> POST /api/chat/[id]
   -> Detects image in LATEST user message only (not history)
-  -> execFile: openclaw gateway call chat.send --params <json> --token <token>
-  -> Polls: openclaw gateway call chat.history every 2s
+  -> execFile: opencode gateway call chat.send --params <json> --token <token>
+  -> Polls: opencode gateway call chat.history every 2s
   -> Matches response by timestamp >= sendTs
   -> Returns assistant text via SSE
 ```
@@ -192,7 +192,7 @@ The Activity page (`app/activity/page.tsx`) shows a log browser for historical c
 
 ```
 "Open Live Stream" button (Activity page)
-  -> dispatches CustomEvent('clawport:open-stream-widget')
+  -> dispatches CustomEvent('oc:open-stream-widget')
   -> LiveStreamWidget (components/LiveStreamWidget.tsx) listens, opens expanded
   -> fetch('/api/logs/stream') -> SSE stream -> parseSSEBuffer() (lib/sse.ts)
   -> Lines rendered with level pills (INF/WRN/ERR/DBG), click to expand raw JSON
@@ -200,7 +200,7 @@ The Activity page (`app/activity/page.tsx`) shows a log browser for historical c
 
 The widget is mounted in `app/layout.tsx` (global, survives navigation). Three visual states: hidden (default), collapsed pill, expanded panel. Collapsing does NOT stop the stream. Close stops + hides.
 
-**Key files:** `components/LiveStreamWidget.tsx` (widget), `lib/sse.ts` (SSE parser), `app/api/logs/stream/route.ts` (SSE endpoint spawning `openclaw logs --follow --json`)
+**Key files:** `components/LiveStreamWidget.tsx` (widget), `lib/sse.ts` (SSE parser), `app/api/logs/stream/route.ts` (SSE endpoint spawning `opencode logs --follow --json`)
 
 ### Pipeline Health Check & Inline Chat
 
@@ -239,11 +239,11 @@ Five themes defined via CSS custom properties in `app/globals.css`:
 4. **Voice Chat** -- microphone permission test (optional)
 5. **Overview** -- feature summary (Agent Map, Chat, Kanban, Crons, Memory)
 
-**First-run detection:** checks `localStorage('clawport-onboarded')`. If absent, wizard shows automatically.
+**First-run detection:** checks `localStorage('oc-onboarded')`. If absent, wizard shows automatically.
 
 **Mounting:** `OnboardingWizard` is rendered in `app/layout.tsx` (always present, self-hides when not needed).
 
-**Re-run:** settings page has a button that renders `<OnboardingWizard forceOpen onClose={...} />`. When `forceOpen` is true, the wizard pre-populates from current settings and does not set `clawport-onboarded` on completion.
+**Re-run:** settings page has a button that renders `<OnboardingWizard forceOpen onClose={...} />`. When `forceOpen` is true, the wizard pre-populates from current settings and does not set `oc-onboarded` on completion.
 
 ## Environment Safety
 
@@ -261,14 +261,14 @@ Used by: `lib/memory.ts`, `lib/cron-runs.ts`, `lib/kanban/chat-store.ts`, `lib/c
 |-------|--------|---------|
 | `/api/agents` | GET | All agents from registry + SOUL.md |
 | `/api/chat/[id]` | POST | Agent chat -- text (streaming) or vision (send+poll) |
-| `/api/crons` | GET | Cron jobs via `openclaw cron list --json` |
+| `/api/crons` | GET | Cron jobs via `opencode cron list --json` |
 | `/api/memory` | GET | Memory dashboard: files, config, status, stats |
 | `/api/costs` | GET | Cost summary computed from cron run token usage |
 | `/api/logs` | GET | Historical log entries (cron runs + config audit) |
-| `/api/logs/stream` | GET | SSE stream of live logs via `openclaw logs --follow --json` |
+| `/api/logs/stream` | GET | SSE stream of live logs via `opencode logs --follow --json` |
 | `/api/pipelines` | GET | Load pipeline config from workspace |
 | `/api/pipelines` | POST | Save (or clear) pipeline config -- expects JSON array |
-| `/api/tts` | POST | Text-to-speech via OpenClaw |
+| `/api/tts` | POST | Text-to-speech via OpenCode |
 | `/api/transcribe` | POST | Audio transcription via Whisper |
 
 ### Core Libraries
@@ -278,15 +278,15 @@ Used by: `lib/memory.ts`, `lib/cron-runs.ts`, `lib/kanban/chat-store.ts`, `lib/c
 | `lib/agents.ts` | Agent list builder -- calls `loadRegistry()`, merges SOUL.md |
 | `lib/agents-registry.ts` | `loadRegistry()` -- workspace override -> bundled fallback |
 | `lib/agents.json` | Bundled default agent registry |
-| `lib/anthropic.ts` | Vision pipeline: `hasImageContent`, `extractImageAttachments`, `buildTextPrompt`, `sendViaOpenClaw` (send + poll), `execCli` |
+| `lib/anthropic.ts` | Vision pipeline: `hasImageContent`, `extractImageAttachments`, `buildTextPrompt`, `sendViaOpenCode` (send + poll), `execCli` |
 | `lib/audio-recorder.ts` | `createAudioRecorder()` -- MediaRecorder + waveform via AnalyserNode |
 | `lib/conversations.ts` | Conversation store with localStorage persistence |
 | `lib/crons.ts` | Cron data fetching via CLI, dynamic agent matching by ID prefix |
 | `lib/env.ts` | `requireEnv(name)` -- safe env var access with clear errors |
 | `lib/multimodal.ts` | `buildApiContent()` -- converts Message+Media to OpenAI API format |
-| `lib/settings.ts` | `ClawPortSettings` type, `loadSettings()`, `saveSettings()` (localStorage) |
+| `lib/settings.ts` | `OpenodeAgentSettings` type, `loadSettings()`, `saveSettings()` (localStorage) |
 | `lib/transcribe.ts` | `transcribe(audioBlob)` -- Whisper API with graceful fallback |
-| `lib/memory.ts` | Memory dashboard: `getMemoryFiles()` (dynamic discovery), `getMemoryConfig()` (openclaw.json reader), `getMemoryStatus()` (CLI status), `computeMemoryStats()` (pure stats) |
+| `lib/memory.ts` | Memory dashboard: `getMemoryFiles()` (dynamic discovery), `getMemoryConfig()` (opencode.json reader), `getMemoryStatus()` (CLI status), `computeMemoryStats()` (pure stats) |
 | `lib/validation.ts` | `validateChatMessages()` -- validates text + multimodal content arrays |
 | `lib/sse.ts` | `parseSSEBuffer()`, `parseSSELine()` -- client-safe SSE stream parser |
 | `lib/logs.ts` | `getLogEntries()`, `computeLogSummary()` -- historical log parsing (cron + config) |
@@ -332,8 +332,8 @@ Used by: `lib/memory.ts`, `lib/cron-runs.ts`, `lib/kanban/chat-store.ts`, `lib/c
 
 | File | Purpose |
 |------|---------|
-| `bin/clawport.mjs` | CLI entry point -- `clawport dev`, `clawport setup`, `clawport status`, etc. Resolves package root via `import.meta.url`. Loads `.env.local` from package dir or `~/.config/clawport-ui/` fallback via `getEnvLocalPath()` |
-| `scripts/setup.mjs` | `npm run setup` / `clawport setup` -- auto-detects WORKSPACE_PATH (current + legacy paths), OPENCLAW_BIN, gateway token; writes `.env.local`. Falls back to `~/.config/clawport-ui/` if package dir is not writable. Accepts `--cwd=<path>` flag. Can auto-enable HTTP chat completions endpoint in `openclaw.json`. |
+| `bin/opencode.mjs` | CLI entry point -- `opencode dev`, `opencode setup`, `opencode status`, etc. Resolves package root via `import.meta.url`. Loads `.env.local` from package dir or `~/.config/oc-ui/` fallback via `getEnvLocalPath()` |
+| `scripts/setup.mjs` | `npm run setup` / `opencode setup` -- auto-detects WORKSPACE_PATH (current + legacy paths), OPENCODE_BIN, gateway token; writes `.env.local`. Falls back to `~/.config/oc-ui/` if package dir is not writable. Accepts `--cwd=<path>` flag. Can auto-enable HTTP chat completions endpoint in `opencode.json`. |
 
 ## Testing
 
@@ -358,40 +358,40 @@ Key test patterns:
 - CSS custom properties for theming -- no Tailwind color classes directly
 - Inline styles referencing CSS vars (e.g., `style={{ color: 'var(--text-primary)' }}`)
 - Tests colocated with source: `lib/foo.ts` + `lib/foo.test.ts`
-- Agent chat uses `claude-sonnet-4-6` model via OpenClaw gateway
+- Agent chat uses `claude-sonnet-4-6` model via OpenCode gateway
 - No em dashes in agent responses (enforced via system prompt)
 - Call `requireEnv()` inside functions, not at module top level
 - No hardcoded operator names -- use `operatorName` from settings context
 
-## OpenClaw Integration
+## OpenCode Integration
 
-ClawPort is the **UI layer** for [OpenClaw](https://openclaw.ai), the AI agent runtime. The boundary is deliberate: ClawPort reads workspace data and calls gateway endpoints but never executes agents directly.
+Openode Agent is the **UI layer** for [OpenCode](https://opencode.ai), the AI agent runtime. The boundary is deliberate: Openode Agent reads workspace data and calls gateway endpoints but never executes agents directly.
 
-**Gateway protocol:** All AI calls route through the OpenClaw gateway at `localhost:18789`. Text chat uses `/v1/chat/completions` (streaming SSE). Vision uses the CLI pipeline (`openclaw gateway call chat.send` + poll `chat.history`) because the HTTP endpoint strips image content and `chat.send` requires device keypair signing.
+**Gateway protocol:** All AI calls route through the OpenCode gateway at `localhost:18789`. Text chat uses `/v1/chat/completions` (streaming SSE). Vision uses the CLI pipeline (`opencode gateway call chat.send` + poll `chat.history`) because the HTTP endpoint strips image content and `chat.send` requires device keypair signing.
 
-**CLI integration:** ClawPort shells out to `openclaw` for operations not exposed via HTTP -- `cron list`, `logs --follow`, `gateway call`. The binary path is set via `OPENCLAW_BIN`.
+**CLI integration:** Openode Agent shells out to `opencode` for operations not exposed via HTTP -- `cron list`, `logs --follow`, `gateway call`. The binary path is set via `OPENCODE_BIN`.
 
-**ACP (Agent Client Protocol):** OpenClaw's protocol for client-agent interaction. Sessions are scoped by `sessionKey`, authenticated via device keypairs. ClawPort uses ACP implicitly through the gateway and CLI.
+**ACP (Agent Client Protocol):** OpenCode's protocol for client-agent interaction. Sessions are scoped by `sessionKey`, authenticated via device keypairs. Openode Agent uses ACP implicitly through the gateway and CLI.
 
-**Scope boundary:** Dashboard features (visualization, chat UI, settings, theming) belong here. Agent execution, gateway protocol, cron scheduling, memory storage, and CLI commands belong in OpenClaw.
+**Scope boundary:** Dashboard features (visualization, chat UI, settings, theming) belong here. Agent execution, gateway protocol, cron scheduling, memory storage, and CLI commands belong in OpenCode.
 
-**Recent OpenClaw features:** ACP sessions (persistent conversations), backup commands (`openclaw backup create/restore`), context engine plugins (pluggable agent context providers), TUI workspace inference, output provenance tracking.
+**Recent OpenCode features:** ACP sessions (persistent conversations), backup commands (`opencode backup create/restore`), context engine plugins (pluggable agent context providers), TUI workspace inference, output provenance tracking.
 
-See [docs/OPENCLAW.md](docs/OPENCLAW.md) for the full integration reference.
+See [docs/OPENCODE.md](docs/OPENCODE.md) for the full integration reference.
 
 ## Common Tasks
 
 ### Add a new agent
-Edit `lib/agents.json` (or drop a custom `agents.json` into `$WORKSPACE_PATH/clawport/`). Auto-appears in map, chat, and detail pages.
+Edit `lib/agents.json` (or drop a custom `agents.json` into `$WORKSPACE_PATH/opencode/`). Auto-appears in map, chat, and detail pages.
 
 ### Customize agents for your workspace
-Create `$WORKSPACE_PATH/clawport/agents.json` with your own agent entries. ClawPort loads this instead of the bundled default. Format matches `lib/agents.json`.
+Create `$WORKSPACE_PATH/opencode/agents.json` with your own agent entries. Openode Agent loads this instead of the bundled default. Format matches `lib/agents.json`.
 
 ### Re-run onboarding wizard
-Go to Settings page and click "Re-run Setup Wizard". This opens the wizard with `forceOpen` so it pre-populates current values and does not reset the `clawport-onboarded` flag.
+Go to Settings page and click "Re-run Setup Wizard". This opens the wizard with `forceOpen` so it pre-populates current values and does not reset the `oc-onboarded` flag.
 
 ### Add a new setting field
-1. Add the field to `ClawPortSettings` interface in `lib/settings.ts`
+1. Add the field to `OpenodeAgentSettings` interface in `lib/settings.ts`
 2. Add a default value in `DEFAULTS`
 3. Add parsing logic in `loadSettings()`
 4. Add a setter method in `app/settings-provider.tsx`
@@ -410,7 +410,7 @@ Edit `app/api/chat/[id]/route.ts` -- change the `model` field in `openai.chat.co
 Add a `[data-theme="name"]` block in `app/globals.css` with all CSS custom properties. Add the theme ID to `lib/themes.ts`.
 
 ### Debug image pipeline
-1. Check server console for `sendViaOpenClaw execFile error:` or `sendViaOpenClaw: timed out`
-2. Test CLI directly: `openclaw gateway call chat.send --params '{"sessionKey":"agent:main:clawport","idempotencyKey":"test","message":"describe","attachments":[]}' --token <token> --json`
-3. Check history: `openclaw gateway call chat.history --params '{"sessionKey":"agent:main:clawport"}' --token <token> --json`
-4. Verify gateway is running: `openclaw gateway call health --token <token>`
+1. Check server console for `sendViaOpenCode execFile error:` or `sendViaOpenCode: timed out`
+2. Test CLI directly: `opencode gateway call chat.send --params '{"sessionKey":"agent:main:opencode","idempotencyKey":"test","message":"describe","attachments":[]}' --token <token> --json`
+3. Check history: `opencode gateway call chat.history --params '{"sessionKey":"agent:main:opencode"}' --token <token> --json`
+4. Verify gateway is running: `opencode gateway call health --token <token>`

@@ -228,7 +228,7 @@ describe('buildCheckFixPrompt', () => {
     const check = makeCheck({ id: 'no-config', affectedFiles: null })
     const prompt = buildCheckFixPrompt(check, files)
     expect(prompt).toContain('memorySearch')
-    expect(prompt).toContain('openclaw.json')
+    expect(prompt).toContain('opencode.json')
   })
 
   it('explains trade-offs for decay-disabled check', () => {

@@ -185,7 +185,7 @@ describe('getMemoryConfig', () => {
     vi.stubEnv('WORKSPACE_PATH', WS)
   })
 
-  it('returns defaults when openclaw.json does not exist', () => {
+  it('returns defaults when opencode.json does not exist', () => {
     mockExistsSync.mockReturnValue(false)
     const config = getMemoryConfig()
     expect(config.configFound).toBe(false)
@@ -195,7 +195,7 @@ describe('getMemoryConfig', () => {
     expect(config.memoryFlush.softThresholdTokens).toBe(80000)
   })
 
-  it('reads config from openclaw.json', () => {
+  it('reads config from opencode.json', () => {
     mockExistsSync.mockReturnValue(true)
     mockReadFileSync.mockReturnValue(JSON.stringify({
       agents: {
@@ -279,7 +279,7 @@ describe('getMemoryStatus', () => {
     vi.unstubAllEnvs()
     vi.resetAllMocks()
     vi.stubEnv('WORKSPACE_PATH', WS)
-    vi.stubEnv('OPENCLAW_BIN', '/usr/local/bin/openclaw')
+    vi.stubEnv('OPENCODE_BIN', '/usr/local/bin/opencode')
   })
 
   it('parses valid JSON status', () => {
@@ -315,8 +315,8 @@ describe('getMemoryStatus', () => {
     expect(status.raw).toBe('Memory status unavailable')
   })
 
-  it('handles missing OPENCLAW_BIN gracefully', () => {
-    vi.stubEnv('OPENCLAW_BIN', '')
+  it('handles missing OPENCODE_BIN gracefully', () => {
+    vi.stubEnv('OPENCODE_BIN', '')
 
     const status = getMemoryStatus()
     expect(status.indexed).toBe(false)
@@ -332,7 +332,7 @@ describe('getMemoryStatus', () => {
     expect(status.totalEntries).toBeNull()
   })
 
-  it('parses new array-of-agents format from openclaw memory status --deep --json', () => {
+  it('parses new array-of-agents format from opencode memory status --deep --json', () => {
     mockExecSync.mockReturnValue(JSON.stringify([
       {
         agentId: 'main',

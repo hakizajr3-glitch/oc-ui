@@ -229,9 +229,9 @@ function checkVectorSearchDisabled(config: MemoryConfig): MemoryHealthCheck | nu
     id: 'vector-search-disabled',
     severity: 'warning',
     title: 'Vector search is disabled',
-    description: 'Agents can only read MEMORY.md directly. Enable vector search in openclaw.json so agents can semantically search all memory files.',
+    description: 'Agents can only read MEMORY.md directly. Enable vector search in opencode.json so agents can semantically search all memory files.',
     affectedFiles: null,
-    action: 'Enable memorySearch in openclaw.json and run "openclaw memory reindex" to build the search index.',
+    action: 'Enable memorySearch in opencode.json and run "opencode memory reindex" to build the search index.',
   }
 }
 
@@ -245,7 +245,7 @@ function checkUnindexedVectorSearch(config: MemoryConfig, status: MemoryStatus):
     title: 'Vector search enabled but not indexed',
     description: 'Memory search is enabled in config but no index exists. Agents cannot use semantic search until the index is built.',
     affectedFiles: null,
-    action: 'Run "openclaw memory reindex" to build the search index.',
+    action: 'Run "opencode memory reindex" to build the search index.',
   }
 }
 
@@ -309,9 +309,9 @@ function checkNoExplicitConfig(config: MemoryConfig): MemoryHealthCheck | null {
     id: 'no-config',
     severity: 'info',
     title: 'No explicit memory configuration',
-    description: 'Using OpenClaw defaults. Adding explicit memorySearch config in openclaw.json lets you tune search weights, temporal decay, and caching.',
+    description: 'Using OpenCode defaults. Adding explicit memorySearch config in opencode.json lets you tune search weights, temporal decay, and caching.',
     affectedFiles: null,
-    action: 'Add a memorySearch section to openclaw.json to customize search behavior.',
+    action: 'Add a memorySearch section to opencode.json to customize search behavior.',
   }
 }
 
@@ -325,7 +325,7 @@ function checkTemporalDecayDisabled(config: MemoryConfig): MemoryHealthCheck | n
     title: 'Temporal decay is disabled',
     description: 'Without temporal decay, old daily logs rank equally with recent ones in search results. Enable decay to prioritize recent context.',
     affectedFiles: null,
-    action: 'Enable temporalDecay in openclaw.json to down-rank old daily logs in search.',
+    action: 'Enable temporalDecay in opencode.json to down-rank old daily logs in search.',
   }
 }
 

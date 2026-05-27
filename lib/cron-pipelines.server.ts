@@ -1,6 +1,6 @@
 /**
  * Server-only pipeline loader — reads pipeline definitions from
- * $WORKSPACE_PATH/clawport/pipelines.json when available.
+ * $WORKSPACE_PATH/opencode/pipelines.json when available.
  */
 
 import { existsSync, readFileSync } from 'fs'
@@ -12,7 +12,7 @@ export function loadPipelines(): Pipeline[] {
   const workspacePath = process.env.WORKSPACE_PATH
   if (!workspacePath) return []
 
-  const pipelinesPath = join(workspacePath, 'clawport', 'pipelines.json')
+  const pipelinesPath = join(workspacePath, 'opencode', 'pipelines.json')
   if (!existsSync(pipelinesPath)) return []
 
   try {

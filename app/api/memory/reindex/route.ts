@@ -5,10 +5,10 @@ import { requireEnv } from '@/lib/env'
 export async function POST() {
   let bin: string
   try {
-    bin = requireEnv('OPENCLAW_BIN')
+    bin = requireEnv('OPENCODE_BIN')
   } catch {
     return NextResponse.json(
-      { status: 'unavailable', message: 'OPENCLAW_BIN not configured', timestamp: null },
+      { status: 'unavailable', message: 'OPENCODE_BIN not configured', timestamp: null },
       { status: 503 }
     )
   }
