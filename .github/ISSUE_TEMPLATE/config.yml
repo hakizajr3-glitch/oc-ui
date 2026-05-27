@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Contributing Guide
-    url: https://github.com/JohnRiceML/oc-ui/blob/main/CONTRIBUTING.md
+    url: https://github.com/hakizajr3-glitch/oc-ui/blob/main/CONTRIBUTING.md
     about: Read the contributing guide before opening an issue
   - name: OpenCode Issues
     url: https://opencode.ai

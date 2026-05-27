@@ -1,0 +1,108 @@
+name: Issue Triage
+
+on:
+  issues:
+    types: [opened, reopened]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Auto-label based on content
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = context.payload.issue.title;
+            const body = context.payload.issue.body || '';
+            const labels = context.payload.issue.labels.map(l => l.name);
+            const toAdd = [];
+
+            const combined = (title + ' ' + body).toLowerCase();
+
+            if (combined.includes('bug') || combined.includes('error') || combined.includes('crash') ||
+                combined.includes('broken') || combined.includes('fail') || combined.includes('wrong') ||
+                combined.includes('incorrect') || combined.includes('issue') || combined.includes('not working')) {
+              if (!labels.includes('bug')) toAdd.push('bug');
+            }
+
+            if (combined.includes('feature') || combined.includes('request') || combined.includes('would be great') ||
+                combined.includes('suggestion') || combined.includes('improve') || combined.includes('nice to have')) {
+              if (!labels.includes('enhancement')) toAdd.push('enhancement');
+            }
+
+            if (combined.includes('question') || combined.includes('how to') || combined.includes('help') ||
+                combined.includes('what is') || combined.includes('does it support') || combined.includes('?') ||
+                combined.includes('documentation') || combined.includes('docs')) {
+              if (!labels.includes('question')) toAdd.push('question');
+            }
+
+            if (toAdd.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.issue.number,
+                labels: toAdd
+              });
+            }
+
+      - name: Add acknowledgment comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const isBug = issue.labels.some(l => l.name === 'bug');
+
+            const header = isBug
+              ? `## 👋 Thanks for the report!`
+              : `## 👋 Thanks for opening this!`;
+
+            const body = isBug
+              ? `${header}
+
+            We'll triage this bug shortly. In the meantime:
+
+            - **Screenshots / logs** help a lot — add them if you haven't already.
+            - Check if this is a **Openode Agent UI** issue or an **OpenCode runtime** issue (the config template has a scope checkbox).
+            - If the issue is urgent, include a clear reproduction path.
+
+            > _This is an automated response. A maintainer will follow up._`
+              : `${header}
+
+            We'll review this shortly.
+
+            > _This is an automated response. A maintainer will follow up._`;
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              body
+            });
+
+  stale:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/stale@v9
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          stale-issue-message: |
+            This issue has been inactive for 30 days. It will be closed in 7 days if no further activity occurs.
+
+            If this is still relevant, please leave a comment to keep it open.
+          close-issue-message: |
+            This issue has been closed due to inactivity. Feel free to reopen if it's still relevant.
+          days-before-issue-stale: 30
+          days-before-issue-close: 7
+          stale-issue-label: stale
+          exempt-issue-labels: bug,enhancement,pinned,security
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
