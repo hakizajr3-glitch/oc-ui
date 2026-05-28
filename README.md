@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/JohnRiceML/oc-ui/main/oc-logo.png" alt="Openode Agent" width="160" />
+<img src="https://raw.githubusercontent.com/hakizajr3-glitch/oc-ui/main/oc-logo.png" alt="Openode Agent" width="160" />
 
 # Openode Agent
 

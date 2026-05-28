@@ -5,10 +5,10 @@
   "homepage": "https://opencode.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JohnRiceML/oc-ui.git"
+    "url": "https://github.com/hakizajr3-glitch/oc-ui.git"
   },
   "bugs": {
-    "url": "https://github.com/JohnRiceML/oc-ui/issues"
+    "url": "https://github.com/hakizajr3-glitch/oc-ui/issues"
   },
   "keywords": [
     "opencode",
@@ -26,6 +26,7 @@
     "app/",
     "bin/",
     "oc-logo.png",
+    "opencode-logo.png",
     "components/",
     "docs/",
     "lib/",
